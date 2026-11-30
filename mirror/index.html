@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSDP Pulse Mirror</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an executive control room for Balochistan's PSDP, calm and exact.
+   IDEA: the PMTS monitoring console, re-pointed at the provincial development books.
+   PICTURE: four saturated headline cards, then the risk and district picture under them.
+   COLOUR and TYPE: indigo night with orange accent (PMTS), Plus Jakarta Sans.
+   LAYOUT: full-height sidebar, sticky header, cards in a 4 + 5 grid, a live assistant in the corner. */
+:root{color-scheme:dark;--bg:#10153a;--bg2:#141a42;--panel:#171d47;--panel2:#1b2257;--line:#283066;--ink:#f4f6ff;--mut:#a3abd1;--acc:#fb923c;--acc2:#ea580c;--accbg:rgb(251 146 60 / .14);--red:#f87171;--org:#fb923c;--yel:#fbbf24;--grn:#34d399;--blu:#60a5fa;--vio:#a78bfa;--tea:#2dd4bf;
+ --page:radial-gradient(1100px 700px at 92% -8%,rgb(124 58 237 / .22),transparent 60%),radial-gradient(900px 600px at 30% 110%,rgb(37 99 235 / .16),transparent 60%),linear-gradient(160deg,#141a47,#0f1438 55%,#150f36);
+ --nav:linear-gradient(180deg,#1c235c,#171d4e 45%,#141a44)}
+:root[data-theme=light]{color-scheme:light;--bg:#f5f6fb;--bg2:#ffffff;--panel:#ffffff;--panel2:#f2f3fa;--line:#e1e4f0;--ink:#151a3a;--mut:#5b6386;--acc:#ea6a2a;--acc2:#c9531a;--accbg:#fff1e6;--red:#dc2626;--org:#ea580c;--yel:#b7791f;--grn:#059669;--blu:#2563eb;--vio:#7c3aed;--tea:#0d9488;--page:linear-gradient(180deg,#f7f8fd,#eef0f8);--nav:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--page);background-attachment:fixed;color:var(--ink);font:15px/1.5 'Plus Jakarta Sans',Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--acc)}
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh;transition:grid-template-columns .3s ease}
+.app.mini{grid-template-columns:84px minmax(0,1fr)}
+/* sidebar */
+.nav{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--nav);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:0 14px}
+.brand{display:flex;align-items:center;gap:12px;margin:0 -14px 8px;padding:20px 18px;border-bottom:1px solid var(--line);min-height:92px}
+.logo{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:19px;color:#141a44;background:radial-gradient(circle at 30% 25%,#f7d99a,#b98a35 70%);box-shadow:0 0 0 3px rgb(212 175 103 / .22)}
+.brand b{display:block;font-size:19px;line-height:1.1}.brand small{color:var(--mut);font-size:12.5px}
+.brand .tx{flex:1}
+.ib{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:transparent;cursor:pointer;color:var(--mut)}
+.ib:hover{color:var(--ink);border-color:var(--acc)}
+.ib svg{width:18px;height:18px}
+.sec{margin:14px 10px 8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.sec+.tab{margin-top:0}
+.grp{border-top:1px solid var(--line);margin-top:10px;padding-top:4px}
+.tab{display:flex;align-items:center;gap:13px;width:100%;padding:11px 14px;margin:2px 0;border-radius:14px;border:1.5px solid transparent;background:none;cursor:pointer;text-align:left;font-size:15px;color:var(--ink);text-decoration:none}
+.tab svg{flex:none;width:21px;height:21px;color:var(--mut)}
+.tab:hover{background:rgb(255 255 255 / .05)}
+.tab[aria-current=page]{background:linear-gradient(90deg,rgb(251 146 60 / .26),rgb(234 88 12 / .08));border-color:rgb(251 146 60 / .6);color:var(--acc);font-weight:600}
+.tab[aria-current=page] svg{color:var(--acc)}
+.tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tab .n{margin-left:auto;font-size:12px;font-weight:700;padding:2px 9px;border-radius:8px;background:rgb(248 113 113 / .16);color:var(--red)}
+.me{margin:auto -14px 0;padding:16px 18px;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;background:linear-gradient(135deg,#fb923c,#ea580c)}
+.me b{display:block;font-size:14px}.me small{color:var(--mut);font-size:12px}
+.app.mini .tx,.app.mini .tab span,.app.mini .sec,.app.mini .me span:last-child,.app.mini .tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tab .n{display:none}
+.app.mini .brand{justify-content:center;flex-direction:column;padding:16px 0}
+.app.mini .tab{justify-content:center;padding:11px 0}
+.app.mini #mini svg{transform:scaleX(-1)}
+/* header */
+main{padding:0 32px 48px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 -32px 26px;padding:14px 32px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px)}
+.ttl{flex:1 1 220px}.ttl h1{margin:0;font-size:23px;line-height:1.2}.ttl p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.srch{display:flex;align-items:center;gap:10px;width:min(360px,100%);height:44px;padding:0 12px;border:1px solid var(--line);border-radius:14px;background:rgb(255 255 255 / .04)}
+.srch input{flex:1;border:0;background:none;outline:none;font-size:14px}
+.srch svg{width:17px;height:17px;color:var(--mut)}
+kbd{font:600 11px/1 ui-monospace,monospace;padding:4px 6px;border:1px solid var(--line);border-radius:6px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:rgb(255 255 255 / .04);cursor:pointer;font-weight:600;font-size:14px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--acc)}.btn svg{width:17px;height:17px}
+.menu{display:none}
+/* hero */
+.hero{position:relative;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:30px 34px;border-radius:24px;border:1.5px solid rgb(251 146 60 / .38);background:radial-gradient(rgb(255 255 255 / .045) 1px,transparent 1.4px) 0 0/16px 16px,linear-gradient(100deg,#1d2163,#28225f 52%,#4a2a45 82%,#5c3136);color:#fff;margin-bottom:26px}
+:root[data-theme=light] .hero{background:radial-gradient(rgb(234 106 42 / .1) 1px,transparent 1.4px) 0 0/16px 16px,linear-gradient(100deg,#fff,#fff6ee 60%,#fde7d4);color:var(--ink)}
+.hero .tx{flex:1 1 380px}
+.eye{margin:0 0 8px;font-size:12.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--acc)}
+.hero h2{margin:0;font-size:clamp(30px,3.4vw,40px);line-height:1.08}
+.hero p.d{margin:8px 0 0;font-size:16.5px;opacity:.82}
+.cta{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px;border-radius:14px;border:1.5px solid rgb(251 146 60 / .55);background:linear-gradient(135deg,#c2412d,#8f2b22);color:#fff;font-weight:600;font-size:15px;cursor:pointer}
+.cta svg{width:20px;height:20px}
+/* cards */
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-bottom:24px}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-bottom:26px}
+.big{position:relative;overflow:hidden;border-radius:24px;padding:24px;display:flex!important;flex-direction:column;justify-content:flex-start;color:#fff;border:1.5px solid color-mix(in srgb,var(--c1) 70%,#fff 12%);background:radial-gradient(circle at 92% 14%,rgb(255 255 255 / .07) 0 110px,transparent 111px),radial-gradient(circle at 80% 46%,rgb(255 255 255 / .06) 0 52px,transparent 53px),linear-gradient(160deg,var(--c1),var(--c2) 48%,var(--c3));box-shadow:0 26px 50px -28px var(--c2);cursor:pointer;text-align:left;font:inherit;display:block;width:100%;transition:transform .2s}
+.big:hover{transform:translateY(-2px)}
+.b1{--c1:#4c67d1;--c2:#2c3d96;--c3:#1c2462}.b2{--c1:#3f907e;--c2:#24625a;--c3:#173a42}.b3{--c1:#8a57e2;--c2:#5d3db8;--c3:#36287c}.b4{--c1:#b97452;--c2:#8a5545;--c3:#3f2b3a}
+.big .ic{width:60px;height:60px;border-radius:17px;display:grid;place-items:center;background:color-mix(in srgb,var(--c1) 72%,#fff 24%)}
+.big .ic svg{width:27px;height:27px}
+.big .ar{position:absolute;top:24px;right:24px;width:20px;height:20px;opacity:.9}
+.big .l{margin:40px 0 0;font-size:15.5px;font-weight:500;opacity:.94}
+.big .v{margin:4px 0 0;font-size:clamp(34px,3.4vw,50px);font-weight:800;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.big .v small{font-size:.45em;font-weight:600;opacity:.8}
+.rows{margin-top:16px;padding-top:14px;border-top:1px solid rgb(255 255 255 / .22);display:grid;gap:8px}
+.r{display:flex;justify-content:space-between;gap:8px;font-size:14px;opacity:.92}.r b{font-weight:700}.r i{font-style:normal;opacity:.7;font-weight:500}
+.bar{height:6px;border-radius:4px;background:rgb(255 255 255 / .16);overflow:hidden;margin-top:-2px}.bar>span{display:block;height:100%;background:rgb(255 255 255 / .75);border-radius:4px}
+.sm{display:flex;flex-direction:column;justify-content:flex-start;border-radius:20px;padding:22px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.sm:hover{border-color:color-mix(in srgb,var(--t) 55%,var(--line))}
+.sm .h{display:flex;align-items:center;gap:14px}
+.sm .h span:first-child{flex:none;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--t) 18%,transparent);color:var(--t)}
+.sm .h svg{width:22px;height:22px}
+.sm .h b{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.sm .v{margin:18px 0 0;font-size:clamp(26px,2.4vw,36px);font-weight:800;color:var(--t);white-space:nowrap}
+.sm .v.w{color:var(--ink)}
+.sm .s{margin:2px 0 12px;color:var(--mut);font-size:13.5px}
+.sm .rows{border-color:var(--line)}.sm .r{color:var(--mut)}.sm .r b{color:var(--t)}
+.t1{--t:var(--grn)}.t2{--t:var(--blu)}.t3{--t:var(--red)}.t4{--t:var(--tea)}.t5{--t:var(--yel)}
+/* panels */
+.g2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;margin-bottom:24px}
+.card{border-radius:22px;padding:24px;background:linear-gradient(180deg,color-mix(in srgb,var(--panel2) 85%,transparent),color-mix(in srgb,var(--panel) 85%,transparent));border:1px solid var(--line);margin-bottom:24px}
+.g2 .card{margin:0}
+.card h3{margin:0;font-size:18px}.card .sub{margin:4px 0 16px;color:var(--mut);font-size:13.5px}
+.hb{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:6px 12px;align-items:center;font-size:14px}
+.hb .tk{height:12px;border-radius:6px;background:rgb(255 255 255 / .06);overflow:hidden}.hb .tk span{display:block;height:100%;border-radius:6px;background:var(--acc)}
+.hb .n{text-align:right;font-weight:700;white-space:nowrap}
+.hb .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stk{display:flex;height:22px;border-radius:8px;overflow:hidden;gap:2px;margin:6px 0 14px}.stk span{display:block;height:100%}
+.lg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--mut)}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{position:sticky;top:0;text-align:left;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:10px;border-bottom:1px solid var(--line);background:var(--panel2);cursor:default}
+th.so{cursor:pointer}th.so:hover{color:var(--ink)}
+td{padding:10px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);vertical-align:top}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.cl{cursor:pointer}tr.cl:hover td{background:rgb(255 255 255 / .03)}
+.tw{overflow:auto;max-height:620px;border:1px solid var(--line);border-radius:14px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-Red{background:rgb(248 113 113 / .16);color:var(--red)}.p-Orange{background:rgb(251 146 60 / .16);color:var(--org)}.p-Yellow{background:rgb(251 191 36 / .16);color:var(--yel)}.p-Green{background:rgb(52 211 153 / .16);color:var(--grn)}.p-Grey{background:rgb(163 171 209 / .14);color:var(--mut)}
+.st{font-size:11px;font-weight:700;margin-left:6px;padding:1px 6px;border-radius:6px;background:rgb(255 255 255 / .07);color:var(--mut)}
+.st.Verified{color:var(--grn)}.st.Reported{color:var(--blu)}.st.Calculated{color:var(--vio)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tools select,.tools input{height:42px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);padding:0 12px;font-size:14px}
+.tools input{flex:1 1 260px}
+.muted{color:var(--mut)}.note{font-size:12.5px;color:var(--mut);margin:12px 0 0}
+.more{margin-top:12px}
+.view[hidden]{display:none}
+.dt{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:14px}
+.dt div{padding:12px 14px;border-radius:14px;background:rgb(255 255 255 / .04);border:1px solid var(--line)}.dt b{display:block;font-size:18px}.dt small{color:var(--mut)}
+/* assistant */
+.fab{position:fixed;right:24px;bottom:24px;z-index:40;display:inline-flex;align-items:center;gap:10px;height:58px;padding:0 22px 0 18px;border-radius:999px;border:0;cursor:pointer;color:#fff;font-weight:700;font-size:15px;background:linear-gradient(135deg,#fb923c,#ea580c);box-shadow:0 16px 36px -10px rgb(0 0 0 / .6),0 0 0 5px rgb(251 146 60 / .18)}
+.fab svg{width:22px;height:22px}
+.fab.on .fo,.fab.on .ft{display:none}.fab .fc{display:none;font-size:26px;line-height:1}.fab.on .fc{display:inline}.fab.on{width:58px;padding:0;justify-content:center}
+.chat{position:fixed;right:24px;bottom:96px;z-index:41;width:min(440px,calc(100vw - 32px));height:min(700px,calc(100vh - 120px));display:flex;flex-direction:column;border-radius:22px;border:1px solid var(--line);background:var(--panel);box-shadow:0 34px 80px -20px rgb(0 0 0 / .7);overflow:hidden}
+.chat[hidden]{display:none}
+.ch{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,rgb(251 146 60 / .16),transparent 70%)}
+.ch .av{width:40px;height:40px;border-radius:12px}
+.ch .tx{flex:1}.ch b{display:block;font-size:15px}.ch small{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:12px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--grn);box-shadow:0 0 0 3px rgb(52 211 153 / .2)}.dot.off{background:var(--mut);box-shadow:none}
+.cb{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:92%;padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.55;white-space:normal}
+.msg p{margin:0 0 8px}.msg p:last-child{margin:0}.msg ul{margin:4px 0 8px;padding-left:18px}.msg li{margin:2px 0}
+.mu{align-self:flex-end;background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff;border-radius:16px 16px 4px 16px;font-weight:600}
+.ma{align-self:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:16px 16px 16px 4px}
+.ma.err{border-color:rgb(248 113 113 / .5)}
+.tl{font-size:12px;color:var(--mut);font-style:italic}
+.qs{border:1px solid var(--line);border-radius:16px;padding:6px 12px 12px;background:var(--bg2)}
+.qs summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--acc);padding:6px 0}
+.qg{margin:10px 0 6px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.qw{display:flex;flex-wrap:wrap;gap:6px}
+.q{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 11px;font-size:12.5px;cursor:pointer;text-align:left}
+.q:hover{border-color:var(--acc);background:var(--accbg)}
+.cf{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.cf input{flex:1;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);padding:0 12px;font-size:16px;outline:none}
+.cf input:focus{border-color:var(--acc)}
+.send{flex:none;width:46px;height:46px;border-radius:12px;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,#fb923c,#ea580c);display:grid;place-items:center}
+.send svg{width:18px;height:18px}.send:disabled{opacity:.5;cursor:default}
+.cft{margin:0;padding:0 12px 10px;font-size:11px;color:var(--mut);text-align:center}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (max-width:1200px){.g5{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.app,.app.mini{grid-template-columns:minmax(0,1fr)}.nav{position:fixed;z-index:50;width:min(290px,84vw);transform:translateX(-105%);transition:transform .3s}.app.open .nav{transform:none;box-shadow:0 30px 80px rgb(0 0 0 / .6)}.menu{display:grid}#mini{display:none}main{padding:0 16px 90px}.top{margin:0 -16px 18px;padding:12px 16px}.srch{width:auto;flex:1 1 160px}.g2{grid-template-columns:minmax(0,1fr)}.btn .bl{display:none}.btn{padding:0 12px}}
+@media (max-width:600px){.g4,.g5{grid-template-columns:minmax(0,1fr)}.hero{padding:22px}.hb{grid-template-columns:96px minmax(0,1fr) 70px;font-size:13px}.fab .ft{display:none}.fab{width:58px;padding:0;justify-content:center}.chat{right:8px;left:8px;width:auto;bottom:88px}table{font-size:13px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+ <symbol id="i-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12" y="8" width="3" height="10" rx="1"/><rect x="17" y="5" width="3" height="13" rx="1"/></symbol>
+ <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+ <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14.1 5.55a2 2 0 0 0 1.79 0l3.66-1.83A1 1 0 0 1 21 4.62v12.76a1 1 0 0 1-.55.9l-4.55 2.27a2 2 0 0 1-1.79 0l-4.21-2.1a2 2 0 0 0-1.79 0l-3.66 1.83A1 1 0 0 1 3 19.38V6.62a1 1 0 0 1 .55-.9l4.55-2.27a2 2 0 0 1 1.79 0z"/><path d="M15 5.76v15M9 3.24v15"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></symbol>
+ <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6M16 13H8M16 17H8"/></symbol>
+ <symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 18V6"/></symbol>
+ <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7 13.5 15.5l-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+ <symbol id="i-bld" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></symbol>
+ <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+ <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+ <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol>
+ <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+ <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+ <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+</svg>
+<div class="app" id="app">
+<nav class="nav" aria-label="Sections">
+ <div class="brand"><span class="logo">P</span><span class="tx"><b>PSDP Pulse</b><small>Executive mirror · P&amp;D</small></span><button class="ib" id="mini" type="button" title="Collapse sidebar" aria-label="Collapse sidebar"><svg><use href="#i-left"/></svg></button></div>
+ <p class="sec">Main</p>
+ <a class="tab" href="#dashboard" data-v="dashboard"><svg><use href="#i-home"/></svg><span>Dashboard</span></a>
+ <a class="tab" href="#provinces" data-v="provinces"><svg><use href="#i-bars"/></svg><span>Provinces</span></a>
+ <div class="grp"><p class="sec">Schemes</p>
+ <a class="tab" href="#problems" data-v="problems"><svg><use href="#i-warn"/></svg><span>Problem schemes</span><em class="n" id="nprob"></em></a>
+ <a class="tab" href="#districts" data-v="districts"><svg><use href="#i-map"/></svg><span>Districts</span></a>
+ <a class="tab" href="#search" data-v="search"><svg><use href="#i-search"/></svg><span>Scheme search</span></a></div>
+ <div class="grp"><p class="sec">Insights</p>
+ <button class="tab" type="button" id="navai"><svg><use href="#i-chat"/></svg><span>AI assistant</span></button>
+ <a class="tab" href="https://claude.ai/artifact/QF8SaQYmN5VqPk9ux8SWu1"><svg><use href="#i-ext"/></svg><span>Full dashboard</span></a></div>
+ <div class="me"><span class="av">P&amp;D</span><span><b>Planning &amp; Development</b><small>Government of Balochistan</small></span></div>
+</nav>
+<main>
+ <header class="top">
+  <button class="ib menu" id="menu" type="button" aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
+  <div class="ttl"><h1 id="vt">Dashboard</h1><p>PSDP books 2024-25 to 2026-27 · figures as published</p></div>
+  <label class="srch"><svg><use href="#i-search"/></svg><input id="qtop" placeholder="Search schemes or Project ID…" autocomplete="off" aria-label="Search schemes"><kbd>Ctrl K</kbd></label>
+  <button class="ib" id="theme" type="button" title="Switch theme" aria-label="Switch theme"><svg><use href="#i-sun"/></svg></button>
+  <button class="btn" id="askbtn" type="button"><svg><use href="#i-chat"/></svg><span class="bl">Ask AI</span></button>
+ </header>
+
+ <section class="view" id="v-dashboard">
+  <div class="hero"><div class="tx"><p class="eye">Balochistan Public Sector Development Programme</p><h2 id="greet">Welcome</h2><p class="d"><span id="today"></span> · here is where the PSDP stands today</p></div>
+   <button class="cta" type="button" id="heroai"><svg><use href="#i-chat"/></svg>Ask the AI assistant</button></div>
+  <div class="g4" id="bigs"></div>
+  <div class="g5" id="smalls"></div>
+  <div class="g2">
+   <div class="card"><h3>Money still needed, by division</h3><p class="sub">Ongoing schemes in 2026-27: approved cost not yet spent, PKR Bn. Province-wide schemes are not tied to one division.</p><div class="hb" id="divbars"></div></div>
+   <div class="card"><h3>Risk mix of ongoing schemes</h3><p class="sub" id="risksub">Share of ongoing schemes by risk class.</p><div class="stk" id="riskstk"></div><div class="lg" id="risklg"></div><div class="dt" id="riskdt"></div></div>
+  </div>
+  <div class="card"><h3>Largest problem schemes</h3><p class="sub">Red and Orange ongoing schemes with the most money still needed. Select a row for detail.</p><div class="tw"><table><thead><tr><th>Project ID</th><th>Scheme</th><th>District</th><th>Risk</th><th class="num">Age</th><th class="num">Still needed (PKR M)</th></tr></thead><tbody id="toprob"></tbody></table></div></div>
+ </section>
+
+ <section class="view" id="v-provinces" hidden>
+  <div class="card"><h3>Balochistan against the other provinces, 2026-27</h3><p class="sub">Bars compare the four provinces on each row. Letters show how each figure is known: V verified in the document, R reported, C calculated.</p>
+   <div class="tw" style="max-height:none"><table><thead><tr><th>Indicator</th><th class="num">Balochistan</th><th class="num">Punjab</th><th class="num">Khyber Pakhtunkhwa</th><th class="num">Sindh</th></tr></thead><tbody id="provt"></tbody></table></div>
+   <p class="note" id="provsrc"></p></div>
+ </section>
+
+ <section class="view" id="v-problems" hidden>
+  <div class="card"><h3>Problem schemes</h3><p class="sub">Ongoing schemes classed Red or Orange in the 2026-27 PSDP. Risk classes show where to verify; they are not findings of failure.</p>
+   <div class="tools"><select id="pf-risk" aria-label="Risk"><option value="">Red and Orange</option><option>Red</option><option>Orange</option></select><select id="pf-dist" aria-label="District"><option value="">All districts</option></select><input id="pf-q" placeholder="Filter by name or ID" aria-label="Filter"></div>
+   <p class="muted" id="pcount"></p>
+   <div class="tw"><table><thead><tr><th>Project ID</th><th>Scheme</th><th>District</th><th>Risk</th><th class="num">Age</th><th class="num">Progress</th><th class="num">Still needed (PKR M)</th><th>Probable cause</th></tr></thead><tbody id="ptab"></tbody></table></div>
+   <button class="btn more" id="pmore" type="button">Show 50 more</button></div>
+ </section>
+
+ <section class="view" id="v-districts" hidden>
+  <div class="card"><h3>Districts</h3><p class="sub">Schemes in the 2026-27 PSDP by district. Select a column heading to sort, or a row to see its problem schemes.</p>
+   <div class="tw"><table><thead><tr><th class="so" data-k="d">District</th><th class="so num" data-k="n">Schemes</th><th class="so num" data-k="on">Ongoing</th><th class="so num" data-k="need">Still needed (PKR Bn)</th><th class="so num" data-k="yrs">Years at allocation</th><th class="so num" data-k="ro">Red + Orange</th><th class="so num" data-k="stall">Stalled</th></tr></thead><tbody id="dtab"></tbody></table></div>
+   <p class="note">Years at allocation = money still needed ÷ the district's 2026-27 allocation. Stalled = ongoing with no spending in 2025-26. Province-wide schemes are listed separately.</p></div>
+ </section>
+
+ <section class="view" id="v-search" hidden>
+  <div class="card"><h3>Scheme search</h3><p class="sub">Search all 11,566 schemes in the three books by name, Project ID, district or sector.</p>
+   <div class="tools"><input id="sq" placeholder="e.g. Quetta water supply, Z2019.2101" aria-label="Search schemes"></div>
+   <p class="muted" id="scount">Type at least two letters.</p>
+   <div class="tw"><table><thead><tr><th>Project ID</th><th>Scheme</th><th>District</th><th>Status</th><th>Risk</th><th class="num">Cost (PKR M)</th></tr></thead><tbody id="stab"></tbody></table></div>
+   <div id="sdet"></div></div>
+ </section>
+</main>
+</div>
+
+<button class="fab" id="fab" type="button" aria-controls="chat" aria-expanded="false"><span class="fo"><svg><use href="#i-chat"/></svg></span><span class="fc" aria-hidden="true">×</span><span class="ft">Ask PSDP Pulse</span></button>
+<section class="chat" id="chat" hidden aria-label="AI assistant">
+ <div class="ch"><span class="av">AI</span><div class="tx"><b>Development Intelligence</b><small><i class="dot off" id="aidot"></i><span id="aist">Connecting to Claude…</span></small></div>
+  <button class="ib" id="aireset" type="button" title="New conversation" aria-label="New conversation"><svg><use href="#i-reset"/></svg></button><button class="ib" id="aiclose" type="button" aria-label="Close">×</button></div>
+ <div class="cb" id="cb">
+  <div class="msg ma"><p><b>Assalam-o-Alaikum.</b> I'm the PSDP Pulse assistant, powered by Claude. I look up Balochistan's PSDP schemes, districts and the four-province figures in this page's data before I answer, and I say where each number comes from.</p><p>Ask anything below, or type your own question.</p></div>
+  <details class="qs" id="qs" open><summary>Suggested questions</summary>
+   <p class="qg">Portfolio</p><div class="qw"><button class="q" type="button">Give me a one-minute briefing on the PSDP</button><button class="q" type="button">Which schemes are most at risk, and why?</button><button class="q" type="button">How many schemes are stalled, and where?</button></div>
+   <p class="qg">Districts</p><div class="qw"><button class="q" type="button">Which districts carry the most unfunded cost?</button><button class="q" type="button">How is Gwadar's portfolio doing?</button><button class="q" type="button">Compare Quetta and Turbat (Kech)</button></div>
+   <p class="qg">Provinces</p><div class="qw"><button class="q" type="button">How does Balochistan compare with Punjab, Sindh and KP?</button><button class="q" type="button">Why is the throw-forward a problem?</button></div>
+   <p class="qg">Decisions</p><div class="qw"><button class="q" type="button">Which 10 schemes should be prioritised for completion funding?</button><button class="q" type="button">Draft three talking points for the Chief Secretary</button></div>
+  </details>
+ </div>
+ <form class="cf" id="cf"><input id="ci" placeholder="Ask about schemes, districts or provinces…" autocomplete="off" aria-label="Your question"><button class="send" id="cs" type="submit" aria-label="Send"><svg><use href="#i-send"/></svg></button></form>
+ <p class="cft">Answers by Claude from this page's data. Check important figures in the tables.</p>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f0=v=>v==null?'–':Math.round(v).toLocaleString('en-US'), f1=v=>v==null?'–':(+v).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+const bn=m=>f1(m/1000);
+const PROV=['Balochistan','Punjab','Khyber Pakhtunkhwa','Sindh'];
+let S=[], SUM=null, D={};
+const OUT=new Set(['Provincial','Unspecified','Outside Balochistan']);
+const TITLES={dashboard:'Dashboard',provinces:'Provinces',problems:'Problem schemes',districts:'Districts',search:'Scheme search'};
+
+/* ---------- theme, sidebar, routing ---------- */
+const root=document.documentElement;
+try{const t=localStorage.getItem('pp-theme'); if(t) root.dataset.theme=t;}catch(e){}
+$('#theme').onclick=()=>{const n=(root.dataset.theme||'dark')==='light'?'dark':'light'; root.dataset.theme=n; try{localStorage.setItem('pp-theme',n)}catch(e){}};
+$('#mini').onclick=()=>$('#app').classList.toggle('mini');
+$('#menu').onclick=()=>$('#app').classList.toggle('open');
+function route(){const v=(location.hash||'#dashboard').slice(1); const k=TITLES[v]?v:'dashboard';
+ $$('.view').forEach(s=>s.hidden=s.id!=='v-'+k); $$('.tab[data-v]').forEach(a=>{if(a.dataset.v===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ $('#vt').textContent=TITLES[k]; $('#app').classList.remove('open'); window.scrollTo(0,0);}
+addEventListener('hashchange',route);
+const h=new Date().getHours(); $('#greet').textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+$('#today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+/* ---------- data ---------- */
+Promise.all([fetch('schemes.json').then(r=>r.json()),fetch('summary.json').then(r=>r.json())]).then(([sc,sm])=>{
+ const c=sc.columns; S=sc.rows.map(a=>Object.fromEntries(c.map((k,i)=>[k,a[i]]))); SUM=sm; build();
+}).catch(()=>{$('#bigs').innerHTML='<div class="card">The data could not be loaded. Reload the page to try again.</div>';});
+
+function stats(){
+ const now=S.filter(r=>r.in27), on=S.filter(r=>r.status==='Ongoing');
+ const cost=now.reduce((a,r)=>a+(r.cost||0),0), exp=now.reduce((a,r)=>a+(r.exp||0),0), alloc=now.reduce((a,r)=>a+(r.alloc||0),0);
+ const dists=new Set(S.map(r=>r.district).filter(d=>d&&!OUT.has(d)));
+ const by=k=>on.filter(r=>r.risk===k).length;
+ const prog=on.filter(r=>r.prog!=null); const avgp=prog.reduce((a,r)=>a+Math.min(1,r.prog),0)/prog.length;
+ return {unique:S.length,now:now.length,cost,exp,alloc,need:cost-exp,years:(cost-exp)/alloc,completed:S.filter(r=>r.status==='Left PSDP: likely completed').length,
+  ongoing:on.length,newn:now.length-on.length,red:by('Red'),orange:by('Orange'),yellow:by('Yellow'),green:by('Green'),grey:by('Grey'),stalled:on.filter(r=>r.stall).length,
+  over5:on.filter(r=>r.age>5).length,avgp,dists:dists.size,dup:now.filter(r=>(r.dup||'').startsWith('Potential duplicate')).length,unfunded:S.filter(r=>r.status==='Left PSDP: not fully funded').length};
+}
+function distStats(){
+ const m={}; S.filter(r=>r.in27).forEach(r=>{const d=r.district||'Unspecified'; const o=m[d]||(m[d]={d,n:0,on:0,need:0,alloc:0,ro:0,stall:0}); o.n++; o.alloc+=r.alloc||0;
+  if(r.status==='Ongoing'){o.on++; o.need+=r.need||0; if(r.risk==='Red'||r.risk==='Orange')o.ro++; if(r.stall)o.stall++;}});
+ return Object.values(m).map(o=>({...o,yrs:o.alloc>0?o.need/o.alloc:null}));
+}
+const pm=(p,k)=>SUM.provinces.find(x=>x.province===p&&x.metric===k);
+
+function build(){
+ const K=stats(); D=distStats(); const B=SUM.books;
+ $('#nprob').textContent=f0(K.red+K.orange);
+ const big=(cls,icon,label,val,rows,go)=>`<button class="big ${cls}" type="button" data-go="${go}"><span class="ic"><svg><use href="#${icon}"/></svg></span><svg class="ar"><use href="#i-arrow"/></svg><p class="l">${label}</p><p class="v">${val}</p><div class="rows">${rows}</div></button>`;
+ const r=(a,b,c)=>`<div class="r"><span>${a}</span><span>${c?`<b>${b}</b> <i>· ${c}</i>`:`<b>${b}</b>`}</span></div>`;
+ $('#bigs').innerHTML=
+  big('b1','i-doc','Total schemes',f0(K.unique),B.map(x=>r(x.book,f0(x.schemes))).join(''),'search')+
+  big('b2','i-coin','Approved cost, 2026-27',f1(K.cost/1000)+'<small> Bn</small>',B.map(x=>r(x.book,'PKR '+f1(x.cost_bn)+' Bn')).join(''),'districts')+
+  big('b3','i-trend','Financial completion',f1(K.exp/K.cost*100)+'<small>%</small>',B.map(x=>r(x.book,f1(x.exp_bn/x.cost_bn*100)+'%')+`<div class="bar"><span style="width:${(x.exp_bn/x.cost_bn*100).toFixed(1)}%"></span></div>`).join(''),'problems')+
+  big('b4','i-bld','Districts',f0(K.dists),`<div class="r"><span>across Balochistan · click to explore</span></div>`,'districts');
+ const sm=(cls,icon,label,val,sub,rows,go,w)=>`<button class="sm ${cls}" type="button" data-go="${go}"><div class="h"><span><svg><use href="#${icon}"/></svg></span><b>${label}</b></div><p class="v${w?' w':''}">${val}</p><p class="s">${sub}</p><div class="rows">${rows}</div></button>`;
+ $('#smalls').innerHTML=
+  sm('t1','i-ok','Likely completed',f0(K.completed),(K.completed/K.unique*100).toFixed(1)+'% of all schemes · left fully funded',r('Left without full funding',f0(K.unfunded))+r('Not verified physically','–'),'search')+
+  sm('t2','i-bolt','Ongoing',f0(K.ongoing),'in the 2026-27 book',r('New in 2026-27',f0(K.newn))+r('Older than 5 years',f0(K.over5)),'problems')+
+  sm('t3','i-warn','Problem schemes',f0(K.red+K.orange),'Red + Orange ongoing schemes',r('Red',f0(K.red))+r('Orange',f0(K.orange)),'problems')+
+  sm('t4','i-wallet','Still needed','PKR '+f1(K.need/1000)+' Bn','approved cost not yet spent',r('Allocation 2026-27','PKR '+f1(K.alloc/1000)+' Bn')+r('Years at this allocation',f1(K.years)),'districts')+
+  sm('t5','i-clock','Avg progress',(K.avgp*100).toFixed(1)+'%','financial progress of ongoing schemes',r('Stalled (no spend 2025-26)',f0(K.stalled))+r('Potential duplicates',f0(K.dup)),'problems',true);
+ $$('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);
+ // division bars
+ const dv={}; S.filter(r=>r.status==='Ongoing').forEach(r=>{const k=r.division||'Unmapped'; dv[k]=(dv[k]||0)+(r.need||0);});
+ const dl=Object.entries(dv).sort((a,b)=>b[1]-a[1]); const mx=dl[0][1];
+ $('#divbars').innerHTML=dl.map(([k,v])=>`<span class="lb" title="${esc(k)}">${esc(k==='Provincial / unmapped'?'Province-wide':k)}</span><span class="tk"><span style="width:${(v/mx*100).toFixed(1)}%"></span></span><span class="n">${bn(v)}</span>`).join('');
+ // risk
+ const RK=[['Red',K.red,'var(--red)'],['Orange',K.orange,'var(--org)'],['Yellow',K.yellow,'var(--yel)'],['Green',K.green,'var(--grn)'],['Grey',K.grey,'var(--mut)']].filter(x=>x[1]>0);
+ $('#riskstk').innerHTML=RK.map(([k,v,c])=>`<span title="${k}: ${f0(v)}" style="width:${(v/K.ongoing*100).toFixed(2)}%;background:${c}"></span>`).join('');
+ $('#risklg').innerHTML=RK.map(([k,v,c])=>`<span><i style="background:${c}"></i>${k} ${f0(v)} (${(v/K.ongoing*100).toFixed(0)}%)</span>`).join('');
+ $('#riskdt').innerHTML=`<div><b>${f0(K.stalled)}</b><small>stalled: no spending in 2025-26</small></div><div><b>${f0(K.over5)}</b><small>ongoing for more than 5 years</small></div><div><b>${f1(K.years)} yrs</b><small>to fund what remains at the 2026-27 allocation</small></div>`;
+ // top problems
+ const top=S.filter(r=>r.status==='Ongoing'&&(r.risk==='Red'||r.risk==='Orange')).sort((a,b)=>(b.need||0)-(a.need||0));
+ $('#toprob').innerHTML=top.slice(0,10).map(rowP).join(''); bindRows('#toprob');
+ // provinces
+ buildProv();
+ // problems view
+ const ds=[...new Set(S.map(r=>r.district).filter(Boolean))].sort();
+ $('#pf-dist').innerHTML='<option value="">All districts</option>'+ds.map(d=>`<option>${esc(d)}</option>`).join('');
+ ['#pf-risk','#pf-dist'].forEach(s=>$(s).onchange=()=>{plim=50;renderP()}); $('#pf-q').oninput=()=>{plim=50;renderP()}; $('#pmore').onclick=()=>{plim+=50;renderP()};
+ renderP(); renderD();
+ $$('#v-districts th.so').forEach(th=>th.onclick=()=>{const k=th.dataset.k; dsort=dsort.k===k?{k,dir:-dsort.dir}:{k,dir:k==='d'?1:-1}; renderD();});
+ $('#sq').oninput=renderS;
+ route();
+}
+const rowP=r=>`<tr class="cl" data-id="${esc(r.id)}"><td>${esc(r.id)}</td><td>${esc(r.title)}</td><td>${esc(r.district)}</td><td><span class="pill p-${esc(r.risk)}">${esc(r.risk)}</span></td><td class="num">${r.age??'–'}</td><td class="num">${f1(r.need)}</td></tr>`;
+function bindRows(sel){$$(sel+' tr.cl').forEach(tr=>tr.onclick=()=>{location.hash='search'; $('#sq').value=tr.dataset.id; renderS(); showDetail(tr.dataset.id);});}
+
+let plim=50;
+function renderP(){
+ const rk=$('#pf-risk').value, d=$('#pf-dist').value, q=$('#pf-q').value.trim().toLowerCase();
+ const L=S.filter(r=>r.status==='Ongoing'&&(rk?r.risk===rk:(r.risk==='Red'||r.risk==='Orange'))&&(!d||r.district===d)&&(!q||(r.title||'').toLowerCase().includes(q)||String(r.id).toLowerCase().includes(q))).sort((a,b)=>(b.need||0)-(a.need||0));
+ const tot=L.reduce((a,r)=>a+(r.need||0),0);
+ $('#pcount').textContent=`${f0(L.length)} schemes · PKR ${bn(tot)} Bn still needed`;
+ $('#ptab').innerHTML=L.slice(0,plim).map(r=>`<tr class="cl" data-id="${esc(r.id)}"><td>${esc(r.id)}</td><td>${esc(r.title)}</td><td>${esc(r.district)}</td><td><span class="pill p-${esc(r.risk)}">${esc(r.risk)}</span></td><td class="num">${r.age??'–'}</td><td class="num">${r.prog==null?'–':Math.round(r.prog*100)+'%'}</td><td class="num">${f1(r.need)}</td><td>${esc(r.cause||'')}</td></tr>`).join('');
+ $('#pmore').hidden=L.length<=plim; bindRows('#ptab');
+}
+let dsort={k:'need',dir:-1};
+function renderD(){
+ const L=[...D].sort((a,b)=>{const x=a[dsort.k],y=b[dsort.k]; if(dsort.k==='d')return dsort.dir*String(x).localeCompare(String(y)); return dsort.dir*((x??-1)-(y??-1));});
+ const mx=Math.max(...D.map(o=>o.need));
+ $('#dtab').innerHTML=L.map(o=>`<tr class="cl" data-d="${esc(o.d)}"><td>${esc(o.d)}${OUT.has(o.d)?' <span class="st">province-wide</span>':''}</td><td class="num">${f0(o.n)}</td><td class="num">${f0(o.on)}</td><td class="num"><span style="display:inline-block;width:60px;height:8px;border-radius:4px;background:rgb(255 255 255 / .07);margin-right:8px;vertical-align:1px;overflow:hidden"><span style="display:block;height:100%;width:${(o.need/mx*100).toFixed(1)}%;background:var(--acc)"></span></span>${bn(o.need)}</td><td class="num">${o.yrs==null?'–':f1(o.yrs)}</td><td class="num">${f0(o.ro)}</td><td class="num">${f0(o.stall)}</td></tr>`).join('');
+ $$('#dtab tr').forEach(tr=>tr.onclick=()=>{$('#pf-dist').value=tr.dataset.d; $('#pf-risk').value=''; plim=50; renderP(); location.hash='problems';});
+}
+function buildProv(){
+ const IND=[['dev','Development outlay','PKR Bn'],['dev_pc','Development per person','PKR'],['dev_share','Development share of budget','%'],['tf_open','Opening throw-forward','PKR Bn'],['tf_ratio_open','Throw-forward ratio','years'],['clearance','Clearance period at ongoing allocation','years'],['schemes','Schemes in the ADP',''],['schemes_per_bn','Schemes per PKR 1 Bn','dec'],['median_cost','Median scheme cost','PKR M'],['alloc_new_share','Allocation to new schemes','%'],['token','Schemes on token allocation',''],['overdue_share','Ongoing schemes past normal duration','%'],['ext_share','Foreign and federal share of development','%'],['util_2526','Utilisation 2025-26','%']];
+ const fmt=(v,u)=>v==null?'–':u==='%'?f1(v<=1.5?v*100:v)+'%':u==='PKR Bn'?f1(v):u==='years'?f1(v):u==='PKR M'||u==='dec'?f1(v):f0(v);
+ $('#provt').innerHTML=IND.map(([k,l,u])=>{const vals=PROV.map(p=>pm(p,k)); const mx=Math.max(...vals.map(x=>x&&x.value!=null?Math.abs(x.value):0))||1;
+  return `<tr><td>${l}${u&&u!=='%'&&u!=='dec'?` <span class="muted">(${u})</span>`:''}</td>`+vals.map((x,i)=>`<td class="num">${x?fmt(x.value,u):'–'}${x&&x.status?`<span class="st ${esc(x.status)}" title="${esc(x.status)}: ${esc(x.source||'')}">${esc(x.status[0])}</span>`:''}<div style="height:5px;border-radius:3px;margin-top:5px;background:rgb(255 255 255 / .06)"><div style="height:100%;border-radius:3px;width:${x&&x.value!=null?(Math.abs(x.value)/mx*100).toFixed(1):0}%;background:${['#10b981','#3b82f6','#f59e0b','#a78bfa'][i]}"></div></div></td>`).join('')+'</tr>';}).join('');
+ $('#provsrc').textContent='Sources: '+SUM.asof+'. Hover a status letter for the source of that figure.';
+}
+function renderS(){
+ const q=$('#sq').value.trim().toLowerCase(); if(q.length<2){$('#scount').textContent='Type at least two letters.';$('#stab').innerHTML='';return;}
+ const L=S.filter(r=>String(r.id).toLowerCase().startsWith(q)||(r.title||'').toLowerCase().includes(q)||(r.district||'').toLowerCase()===q||(r.sector||'').toLowerCase().includes(q));
+ $('#scount').textContent=`${f0(L.length)} schemes found${L.length>100?' · showing the first 100':''}`;
+ $('#stab').innerHTML=L.slice(0,100).map(r=>`<tr class="cl" data-id="${esc(r.id)}"><td>${esc(r.id)}</td><td>${esc(r.title)}</td><td>${esc(r.district)}</td><td>${esc(r.status)}</td><td><span class="pill p-${esc(r.risk)}">${esc(r.risk)}</span></td><td class="num">${f1(r.cost)}</td></tr>`).join('');
+ $$('#stab tr').forEach(tr=>tr.onclick=()=>showDetail(tr.dataset.id));
+}
+function showDetail(id){const r=S.find(x=>x.id===id); if(!r)return;
+ $('#sdet').innerHTML=`<div class="card" style="margin:18px 0 0"><p class="eye">${esc(r.id)} · ${esc(r.district)} · ${esc(r.dept)}</p><h3>${esc(r.title)}</h3><p class="sub">${esc(r.status)} · first financed ${esc(r.first_fy)} · <span class="pill p-${esc(r.risk)}">${esc(r.risk)}</span></p><div class="dt"><div><b>${f1(r.cost)}</b><small>approved cost, PKR M</small></div><div><b>${f1(r.exp)}</b><small>spent to date, PKR M</small></div><div><b>${f1(r.alloc)}</b><small>2026-27 allocation, PKR M</small></div><div><b>${f1(r.need)}</b><small>still needed, PKR M</small></div><div><b>${r.prog==null?'–':Math.round(r.prog*100)+'%'}</b><small>financial progress</small></div><div><b>${esc(r.forecast||'–')}</b><small>completion forecast</small></div></div><p class="note">Probable cause: ${esc(r.cause||'none identified')}. Sector: ${esc(r.sector)}.</p></div>`;
+ $('#sdet').scrollIntoView({block:'nearest',behavior:'smooth'});}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#qtop').focus();}
+ if(e.key==='Escape'&&!$('#chat').hidden)toggleChat(false);});
+$('#qtop').onkeydown=e=>{if(e.key==='Enter'){location.hash='search';$('#sq').value=$('#qtop').value;renderS();$('#sq').focus();}};
+
+/* ---------- AI assistant (Claude through the page's sample capability) ---------- */
+let sample=null, busy=false, ctrl=null, convo=[];
+const setSt=(t,on)=>{$('#aist').textContent=t;$('#aidot').classList.toggle('off',!on);};
+(window.claude&&window.claude.use?window.claude.use('sample'):Promise.resolve(null)).then(s=>{sample=s; setSt(s?'Live · answers from this page’s data':'Live AI is not available in this view',!!s);}).catch(()=>setSt('Live AI is not available in this view',false));
+function toggleChat(open){const c=$('#chat'); const o=open??c.hidden; c.hidden=!o; $('#fab').classList.toggle('on',o); $('#fab').setAttribute('aria-expanded',String(o)); if(o)$('#ci').focus();}
+$('#fab').onclick=()=>toggleChat(); $('#aiclose').onclick=()=>toggleChat(false); ['#askbtn','#heroai','#navai'].forEach(s=>$(s).onclick=()=>toggleChat(true));
+$('#aireset').onclick=()=>{if(ctrl)ctrl.abort(); convo=[]; $$('#cb .msg').slice(1).forEach(m=>m.remove()); $('#qs').open=true;};
+$$('.q').forEach(b=>b.onclick=()=>ask(b.textContent));
+$('#cf').onsubmit=e=>{e.preventDefault(); const v=$('#ci').value.trim(); if(v){$('#ci').value=''; ask(v);}};
+function render(el,text){ // safe mini-markdown: paragraphs, bullets, **bold**
+ el.replaceChildren(); let ul=null;
+ const inline=(p,t)=>t.split(/(\*\*[^*]+\*\*)/).forEach(seg=>{if(/^\*\*[^*]+\*\*$/.test(seg)){const b=document.createElement('b');b.textContent=seg.slice(2,-2);p.appendChild(b);}else if(seg)p.appendChild(document.createTextNode(seg));});
+ text.split('\n').forEach(line=>{const t=line.trim(); if(!t){ul=null;return;} const m=t.match(/^([-*•]|\d+[.)])\s+(.*)$/);
+  if(m){if(!ul){ul=document.createElement(/^\d/.test(m[1])?'ol':'ul');el.appendChild(ul);} const li=document.createElement('li'); inline(li,m[2]); ul.appendChild(li);}
+  else{ul=null; const p=document.createElement('p'); inline(p,t.replace(/^#+\s*/,'')); el.appendChild(p);}});
+}
+const pick=r=>({id:r.id,title:r.title,district:r.district,division:r.division,dept:r.dept,sector:r.sector,status:r.status,risk:r.risk,age_years:r.age,first_financed:r.first_fy,approved_cost_pkr_m:r.cost,spent_pkr_m:r.exp,allocation_2026_27_pkr_m:r.alloc,still_needed_pkr_m:r.need,financial_progress:r.prog,completion_forecast:r.forecast,probable_cause:r.cause,duplicate_flag:r.dup,stalled_no_spend_2025_26:!!r.stall});
+const TOOLS=[
+ {name:'portfolio_overview',description:'Headline figures for Balochistan PSDP: scheme counts, approved cost, spending, money still needed, risk classes, stalled, completion. Amounts in PKR million unless named.',inputSchema:{type:'object',properties:{}},execute:()=>{const K=stats(); return {...K,cost_pkr_m:K.cost,exp_pkr_m:K.exp,alloc_2026_27_pkr_m:K.alloc,still_needed_pkr_m:K.need,years_at_allocation:K.years,books:SUM.books,source:'Balochistan PSDP books 2024-25 to 2026-27'};}},
+ {name:'search_schemes',description:'Find schemes by words in the title or Project ID, with optional filters. Returns at most `limit` schemes sorted by money still needed.',inputSchema:{type:'object',properties:{query:{type:'string'},district:{type:'string'},division:{type:'string'},sector:{type:'string'},risk:{type:'string',enum:['Red','Orange','Yellow','Green','Grey']},status:{type:'string',enum:['Ongoing','New in 2026-27','Left PSDP: likely completed','Left PSDP: not fully funded']},stalled_only:{type:'boolean'},limit:{type:'integer'}}},
+  execute:a=>{const q=(a.query||'').toLowerCase(), lc=x=>(x||'').toLowerCase(); let L=S.filter(r=>(!q||lc(r.title).includes(q)||lc(r.id).startsWith(q))&&(!a.district||lc(r.district)===lc(a.district))&&(!a.division||lc(r.division)===lc(a.division))&&(!a.sector||lc(r.sector).includes(lc(a.sector)))&&(!a.risk||r.risk===a.risk)&&(!a.status||r.status===a.status)&&(!a.stalled_only||(r.stall&&r.status==='Ongoing')));
+   const n=L.length, need=L.reduce((s,r)=>s+(r.need||0),0); L=L.sort((x,y)=>(y.need||0)-(x.need||0)).slice(0,Math.min(25,a.limit||10)); return {matches:n,total_still_needed_pkr_m:Math.round(need),schemes:L.map(pick)};}},
+ {name:'scheme_detail',description:'Full record of one scheme by Project ID (for example Z2019.2101).',inputSchema:{type:'object',properties:{id:{type:'string'}},required:['id']},execute:a=>{const r=S.find(x=>String(x.id).toLowerCase()===String(a.id||'').toLowerCase()); return r?pick(r):{error:'No scheme with that Project ID in the three books.'};}},
+ {name:'district_table',description:'All districts in the 2026-27 PSDP with schemes, ongoing, money still needed (PKR Bn), years at allocation, Red+Orange count and stalled count. Optionally one district.',inputSchema:{type:'object',properties:{district:{type:'string'},sort_by:{type:'string',enum:['need','ro','stall','yrs','n']}}},
+  execute:a=>{let L=D.map(o=>({district:o.d,schemes:o.n,ongoing:o.on,still_needed_pkr_bn:+(o.need/1000).toFixed(1),allocation_pkr_bn:+(o.alloc/1000).toFixed(1),years_at_allocation:o.yrs==null?null:+o.yrs.toFixed(1),red_orange:o.ro,stalled:o.stall,province_wide:OUT.has(o.d)}));
+   if(a.district){L=L.filter(o=>o.district.toLowerCase().includes(a.district.toLowerCase())); return {districts:L};} const k={need:'still_needed_pkr_bn',ro:'red_orange',stall:'stalled',yrs:'years_at_allocation',n:'schemes'}[a.sort_by||'need']; return {districts:L.sort((x,y)=>(y[k]??-1)-(x[k]??-1))};}},
+ {name:'province_comparison',description:'Four-province 2026-27 indicators (Balochistan, Punjab, Khyber Pakhtunkhwa, Sindh) with value, unit, status (Verified, Reported or Calculated) and source.',inputSchema:{type:'object',properties:{}},execute:()=>({indicators:SUM.provinces.map(x=>({province:x.province,indicator:x.label,value:x.value,unit:x.unit,status:x.status,source:x.source}))})}
+];
+const SYS=`You are Development Intelligence, the assistant inside PSDP Pulse, an executive dashboard on Balochistan's Public Sector Development Programme (PSDP) for the Planning & Development Department, Government of Balochistan.
+Rules:
+- Use the tools to get every figure. Never invent numbers, schemes or sources. If the data cannot answer, say so plainly.
+- Data: Balochistan PSDP books 2024-25, 2025-26 and 2026-27 (11,566 schemes matched by Project ID), and four-province 2026-27 indicators with a status (Verified, Reported, Calculated). Scheme amounts are in PKR million; convert to PKR billion when large and say which.
+- "Likely completed" means a scheme left the PSDP fully funded; it is not verified physically. Risk classes (Red, Orange, Yellow, Green, Grey) show where to verify; they are not findings of failure. Throw-forward means approved cost not yet spent.
+- Write for a senior government official: lead with the answer in one sentence, then up to 6 short bullets with figures, then one line naming the source. Plain text with "-" bullets and **bold** only; no tables or headings.
+- Stay neutral and factual; give recommendations only when asked, and tie each to figures.`;
+async function ask(q){
+ if(busy)return; toggleChat(true); $('#qs').open=false;
+ const um=document.createElement('div'); um.className='msg mu'; um.textContent=q; $('#cb').appendChild(um);
+ const am=document.createElement('div'); am.className='msg ma'; am.innerHTML='<p class="tl">Thinking…</p>'; $('#cb').appendChild(am); um.scrollIntoView({block:'start',behavior:'smooth'});
+ if(!sample){am.classList.add('err'); render(am,'Live AI answers are not available in this view. Open the page in claude.ai while signed in, and allow Claude when asked. Meanwhile, the tables on the left answer most questions: see Problem schemes, Districts and Provinces.'); return;}
+ if(!S.length){render(am,'The data is still loading. Try again in a moment.');return;}
+ busy=true; $('#cs').disabled=true; ctrl=new AbortController();
+ const turns=[...convo.slice(-6),{role:'user',content:(convo.length?'':SYS+'\n\nQuestion: ')+q}];
+ if(convo.length) turns[0]={role:'user',content:SYS+'\n\n'+turns[0].content.replace(SYS+'\n\nQuestion: ','Question: ')};
+ const tools=TOOLS.map(t=>({...t,execute:inp=>{const n=document.createElement('p');n.className='tl';n.textContent='Looking up: '+t.name.replace(/_/g,' ')+'…'; if(am.querySelector('.tl'))am.querySelector('.tl').replaceWith(n); return t.execute(inp||{});}}));
+ try{
+  const res=await sample(turns,{tools,modelTier:'default',cache:false,signal:ctrl.signal,onText:({text})=>render(am,text)});
+  render(am,res.text||'(no answer)'); convo.push({role:'user',content:q},{role:'assistant',content:res.text||''});
+ }catch(err){am.classList.add('err'); const code=err&&err.code;
+  render(am,code==='not_granted'?'Claude was not allowed for this page. Allow it when asked to use the assistant.':code==='rate_limited'?'Too many questions in a short time. Wait a minute and ask again.':code==='cancelled'?'Stopped.':(err&&err.text)?err.text:'The assistant could not answer just now. Try again.');
+  if(code==='not_granted'){sample=null; setSt('Live AI is not allowed for this page',false);}
+ }finally{busy=false; $('#cs').disabled=false; ctrl=null;}
+}
+}
+</script>
+</body>
+</html>
