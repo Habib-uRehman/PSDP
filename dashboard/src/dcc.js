@@ -191,7 +191,7 @@ dash.draw('dc-kpis', (el) => {
 dash.draw('dc-tree', (el) => {
   el.replaceChildren(); const p = dc.p(), lv = dc.level(), D = dc.dist(), V = dc.divs(), k = dc.layerKey(), L = dc.lay(k);
   const node = (depth, label, sub, on, cur, color, dis) => { const b = dc.btn('dc-node dc-d' + depth + (cur ? ' on' : ''), '', dis ? null : on); if (cur) b.setAttribute('aria-current', 'true'); if (dis) { b.disabled = true; }
-    if (color) { const i = dc.el('i', 'dc-pdot'); i.style.background = color; b.append(i); } b.append(dc.el('span', 'dc-nl', label)); if (sub) b.append(dc.el('small', '', sub)); el.append(b); return b; };
+    if (color) { const i = dc.el('i', 'dc-pdot'); i.style.background = color; b.append(i); } b.append(dc.el('span', 'dc-nl', label)); if (sub) b.append(dc.el('small', /^[\d.,]+(\s?(Bn|M))?$/.test(String(sub).trim()) ? 'dc-num' : '', sub)); el.append(b); return b; };
   node(0, 'Pakistan', 'national', () => dc.geoSet({ dcp: 'Pakistan' }), lv === 'nation');
   dc.P.forEach((pr) => {
     node(1, pr, pr === 'Balochistan' ? 'districts loaded' : 'province level', () => dc.geoSet({ dcp: pr === 'Balochistan' ? '' : pr }), dc.prov() === pr && (pr !== 'Balochistan' || lv === 'balochistan'), pv.col[pr]);

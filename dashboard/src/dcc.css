@@ -229,3 +229,83 @@
  .dc-map{min-height:70vh}.dc-ib span,.dc-ib kbd{display:none}.dc-lab .dc-in{min-width:0}.dc-2col{grid-template-columns:minmax(0,1fr)}.dc-dock{height:auto;min-height:320px}.dc-legend{max-width:calc(100% - 24px)}.dc-mnote{left:12px;right:12px;bottom:auto;top:84px;max-width:none}}
 @media (prefers-reduced-motion:reduce){.dc *{transition:none!important}}
 @media print{.dc{min-height:0}.dc-body{height:auto}}
+
+/* ===== Command Center design (navy / amber / orange, from the Command Center design file) =====
+   Applied on top of the rules above: colours come from variables, so the light theme keeps working. */
+.dc{--dc-bg:#070A16;--dc-map:#080D1A;--dc-pan:rgb(13 19 38 / .92);--dc-el:#121A35;--dc-line:rgb(38 54 102 / .75);--dc-fg:#F1F5F9;--dc-mut:#94A3B8;
+ --dc-gold:#FBBF24;--dc-int:#22D3EE;--dc-acc:#F97316;--dc-acc-t:#FDE68A;--dc-glass:rgb(7 10 22 / .85);--dc-gridl:rgb(30 41 59 / .45);
+ background:var(--dc-bg);gap:16px;padding:16px 24px 24px}
+.px:has(.px-theme input:checked) .dc{--dc-acc:#EA6A2A;--dc-acc-t:#B45309;--dc-gold:#B45309;--dc-int:#0891B2;--dc-gridl:rgb(148 163 184 / .22);--dc-line:#D6DEE8}
+.dc,.dc h1,.dc h2,.dc h3,.dc p,.dc button,.dc select,.dc input{font-family:Inter,'Inter var',ui-sans-serif,system-ui,-apple-system,sans-serif}
+/* header */
+.dc-bar{padding:4px 0 14px;border:0;border-bottom:1px solid var(--dc-line);border-radius:0;background:none}
+.dc-logo,.dc-brand{display:none}
+.dc-id h1{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700}
+.dc-hbadge{font-size:11px;font-weight:400;color:var(--dc-mut);padding:2px 9px;border-radius:999px;border:1px solid var(--dc-line);background:var(--dc-el)}
+.dc-sub{font-size:13px;margin-top:3px}
+.dc-lab>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.dc-ctl .dc-in{height:36px;border-radius:12px;background:var(--dc-pan)!important}
+#dc-prov{color:var(--dc-acc-t)!important;font-weight:600}
+.dc-sync{padding:7px 12px;border-radius:12px;border:1px solid var(--dc-line);background:var(--dc-pan)}
+.dc-ib{border-radius:12px;background:var(--dc-pan)}
+.dc-ib:hover{border-color:var(--dc-acc)}
+.dc-brief{border-color:color-mix(in srgb,var(--dc-acc) 45%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--dc-acc) 20%,transparent),color-mix(in srgb,#F59E0B 18%,transparent));color:var(--dc-acc-t)}
+/* KPI strip */
+.dc-kpis{gap:14px}
+.dc-kpi{display:flex;flex-direction:column;justify-content:space-between;padding:16px;border-radius:16px;border:1px solid var(--dc-line);background:var(--dc-pan);backdrop-filter:blur(14px);transition:border-color .2s}
+.dc-kpi:hover{border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
+.dc-kpi.dc-t-warn{background:linear-gradient(180deg,var(--dc-pan),color-mix(in srgb,#78350F 22%,var(--dc-pan)))}
+.dc-kpi.dc-t-crit{background:color-mix(in srgb,var(--dc-crit) 4%,var(--dc-pan))}
+.dc-kpi-l{font-size:10px;letter-spacing:.08em}
+.dc-kpi.dc-t-warn .dc-kpi-l{color:var(--dc-gold)}.dc-kpi.dc-t-crit .dc-kpi-l{color:var(--dc-crit)}
+.dc-kpi-v{margin:8px 0 4px;font-size:clamp(19px,1.6vw,24px);font-weight:800}
+.dc-kpi.dc-t-warn .dc-kpi-v{color:color-mix(in srgb,var(--dc-gold) 75%,var(--dc-fg))}
+.dc-kpi-f{padding-top:10px;margin-top:6px;border-top:1px solid var(--dc-line)}
+/* three columns */
+.dc-body{gap:16px}
+.dc-left,.dc-right{border-radius:16px;padding:16px;background:var(--dc-pan);box-shadow:0 10px 30px -18px rgb(0 0 0 / .6)}
+.dc-pan{padding:4px 0 14px;margin-bottom:10px}
+.dc-pan>summary{display:flex;align-items:center;gap:6px;list-style:none;font-size:12px;letter-spacing:.08em;color:var(--dc-gold)}
+.dc-pan>summary::-webkit-details-marker{display:none}
+.dc-pan>summary::before{content:'▾';font-size:10px;transition:transform .2s}
+.dc-pan:not([open])>summary::before{transform:rotate(-90deg)}
+.dc-node{border-radius:10px;font-size:13px}
+.dc-node:hover{background:color-mix(in srgb,var(--dc-fg) 5%,transparent)}
+.dc-node.on{border-color:color-mix(in srgb,var(--dc-int) 40%,transparent);background:color-mix(in srgb,var(--dc-int) 10%,var(--dc-el))}
+.dc-node small.dc-num{padding:2px 8px;border-radius:6px;border:1px solid var(--dc-line);background:var(--dc-el);color:var(--dc-int);font:600 11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+.dc-node small:not(.dc-num){font-size:10px}
+.dc-fil{gap:10px}.dc-fil label{font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.dc-fil .dc-in,#dc-sq{height:34px;border-radius:12px;background:var(--dc-bg)!important}
+.dc-link{color:var(--dc-acc);text-decoration:none;font-size:11px}.dc-link:hover{text-decoration:underline}
+.dc-layer.on{background:color-mix(in srgb,var(--dc-int) 10%,transparent);border-color:color-mix(in srgb,var(--dc-int) 40%,transparent)}
+.dc-sch{border-radius:10px}.dc-sch:hover,.dc-sch.on{border-color:var(--dc-acc)}
+/* map */
+.dc-centre{gap:0;border-radius:16px;border:1px solid var(--dc-line);background:var(--dc-pan);overflow:hidden;box-shadow:0 10px 30px -18px rgb(0 0 0 / .6)}
+.dc-toolbar{padding:10px 12px;border-bottom:1px solid var(--dc-line);background:color-mix(in srgb,var(--dc-bg) 60%,transparent)}
+.dc-tools{padding:0;border:0;background:none;backdrop-filter:none;gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.dc-mode{padding:6px 12px;border-radius:10px;font-size:12px;font-weight:500;white-space:nowrap}
+.dc-mode:hover{background:color-mix(in srgb,var(--dc-fg) 6%,transparent)}
+.dc-mode.on{background:linear-gradient(90deg,color-mix(in srgb,var(--dc-acc) 20%,transparent),color-mix(in srgb,#F59E0B 10%,transparent));border-color:color-mix(in srgb,var(--dc-acc) 40%,transparent);color:var(--dc-acc-t);font-weight:600}
+.dc-map{border:0;border-radius:0;background-color:var(--dc-map);background-image:linear-gradient(to right,var(--dc-gridl) 1px,transparent 1px),linear-gradient(to bottom,var(--dc-gridl) 1px,transparent 1px);background-size:32px 32px}
+.dc-chip,.dc-legend,.dc-mnote,.dc-rank{border-radius:12px;background:var(--dc-glass);box-shadow:0 10px 24px -12px rgb(0 0 0 / .55)}
+.dc-mnote{border-color:color-mix(in srgb,var(--dc-acc) 35%,transparent)}
+.dc-zbtn{width:32px;height:32px;border-radius:12px;background:var(--dc-glass)}.dc-zbtn:hover{border-color:color-mix(in srgb,var(--dc-acc) 55%,transparent)}
+/* right panel */
+.dc-eyebrow{color:var(--dc-gold);letter-spacing:.12em}
+.dc-ih h2{font-size:22px;font-weight:700}
+.dc-sec h3{color:var(--dc-mut);letter-spacing:.1em}
+.dc-kv{gap:7px 10px;font-size:13px}.dc-kv dd{font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.dc-kv .dc-warn{color:var(--dc-gold)}
+.dc-act{border-radius:12px}.dc-act:hover{border-color:var(--dc-acc)}
+/* dock */
+.dc-dock{border-radius:16px;background:var(--dc-pan);box-shadow:0 10px 30px -18px rgb(0 0 0 / .6)}
+.dc-dockbar{padding:10px 14px}
+.dc-dtab{padding:7px 14px;border-radius:10px;border:1px solid transparent;font-weight:500}
+.dc-dtab:hover{color:var(--dc-fg)}
+.dc-dtab.on{background:color-mix(in srgb,var(--dc-acc) 16%,transparent);border-color:color-mix(in srgb,var(--dc-acc) 40%,transparent);color:var(--dc-acc-t);font-weight:600}
+.dc-dockbody{padding:16px 20px}
+.dc-cta{border-color:color-mix(in srgb,var(--dc-acc) 55%,transparent);background:color-mix(in srgb,var(--dc-acc) 14%,transparent);color:var(--dc-acc-t)}
+.dc ::-webkit-scrollbar{width:6px;height:6px}.dc ::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--dc-mut) 35%,transparent);border-radius:999px}
+/* Between 1100 and 1400 px (also inside app.html) keep the map area a fixed height: the side panels scroll instead of stretching the map */
+@media (min-width:1101px) and (max-width:1400px){.dc-kpis{grid-template-columns:repeat(7,minmax(0,1fr))}.dc-kpi{padding:12px}.dc-kpi-v{font-size:clamp(16px,1.45vw,20px)}
+ .dc-body{height:max(560px,calc(100vh - 300px - var(--dockh,250px)))}}

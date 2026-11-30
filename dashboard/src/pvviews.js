@@ -518,13 +518,13 @@ dash.draw('ov-prov', (el) => {
   const b = h.find((r) => r.province === 'Balochistan'); if (!b) return;
   const T = [
     ['Total budget 2026-27', 'PKR ' + pv.f0(b.budget) + ' Bn', b.budget_st, 'provincial budget outlay'],
-    ['Development outlay', 'PKR ' + px.f1(b.dev) + ' Bn', b.dev_st, (b.dev_yoy > 0 ? '+' : '') + pv.fmt(b.dev_yoy, '%') + ' against the 2025-26 budget'],
+    ['Development outlay', 'PKR ' + px.f1(b.dev) + ' Bn', b.dev_st, 'PSDP, foreign-funded and federal projects'],
     ['Development share of budget', pv.fmt(b.dev_share, '%'), b.dev_share_st, 'PKR ' + Math.round(b.dev_share * 100) + ' of every PKR 100'],
     ['Development per person', 'PKR ' + pv.f0(b.dev_pc), b.dev_pc_st, 'Census 2023 population'],
     ['Opening throw-forward', 'PKR ' + pv.f0(b.tf_open) + ' Bn', b.tf_open_st, 'approved cost not yet spent, June 2026'],
     ['Throw-forward ratio', px.f1(b.tf_ratio_open) + ' years', b.tf_ratio_open_st, 'of this year’s PSDP allocation'],
     ['Funding clearance period', px.f1(b.clearance) + ' years', b.clearance_st, 'at this year’s funding of ongoing schemes'],
-    ['Utilisation 2025-26', pv.fmt(b.util_2526, '%'), b.util_2526_st, 'government statement, not audited']
+    ['Funding adequacy', pv.fmt(b.funding_cov, '%'), b.funding_cov_st, 'of ongoing schemes’ remaining cost funded this year']
   ];
   T.forEach(([label, val, st, sub]) => { const d = document.createElement('div'); d.className = 'pv-kt';
     const l = document.createElement('span'); l.className = 'pv-kt-l'; l.textContent = label; const v = document.createElement('b'); v.textContent = val; pv.stTag(v, st);

@@ -8,6 +8,11 @@ This package is the code and data as published on 29 November 2026.
 ```
 dashboard/
   local-preview.html   runs the whole dashboard on your computer (see below)
+  summary.html         Overview (PSDP 2026-27 summary), the design version
+  projects.html        All projects: every scheme per book, progress, stalled and problematic lists
+  insights.html        Insights: allocation and scheme trends, why the throw-forward rises
+  app.html             the design shell (sidebar) around the dashboard pages, e.g. app.html#dcc
+  pagegen/             builds projects.html and insights.html (python3 pagegen/make_pages.py part_projects.py part_insights.py)
   src/                 the pages, scripts and styles
     index.html         the page as published (all pages, sidebar, dialogs)
     calcs.js           filters and calculations on the scheme register (one place for every figure)
@@ -19,6 +24,7 @@ dashboard/
     style.css, prov.css, theme.css, iq.css, pmts.css, dcc.css   styles (pmts.css = PMTS look, dcc.css = Command Center)
     params.json        the page settings and their defaults (filters, selected district, map mode and so on)
     d3.min.js          the D3 charting library (ISC licence), used by every chart and map
+    tabs.js, tabs.css  every table shown as a Tabulator grid (sorting, paging, resizable columns); Tabulator 6.3.1 is in tabulator.min.js
   data/
     register.json      11,566 schemes from the PSDP books 2024-25, 2025-26 and 2026-27, matched by Project ID
     dups.json          possible duplicate and overlapping scheme pairs
@@ -67,4 +73,4 @@ All tables and charts work. The AI assistant only answers inside claude.ai: anyw
 
 ## Licence
 
-Code and data handling written for P&D Balochistan. Scheme data: Balochistan PSDP books. Census: Pakistan Bureau of Statistics. D3: ISC licence, Mike Bostock.
+Code and data handling written for P&D Balochistan. Scheme data: Balochistan PSDP books. Census: Pakistan Bureau of Statistics. D3: ISC licence, Mike Bostock. Tabulator: MIT licence, Oli Folkerd.

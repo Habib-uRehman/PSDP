@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PSDP Pulse</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#070a16',
+              900: '#0d1326',
+              850: '#121a35',
+              800: '#172242',
+              750: '#1d2a52',
+              700: '#263666',
+              600: '#384d87',
+            },
+            accent: {
+              orange: '#f97316',
+              amber: '#f59e0b',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+<style data-purpose="scrollbar-and-base">
+    body {
+      background-color: #070a16;
+      color: #e2e8f0;
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070a16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1d2a52;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2b3d75;
+    }
+    .glass-panel {
+      background: rgba(13, 19, 38, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .hero-briefing {
+      background: radial-gradient(130% 120% at 85% 15%, rgba(249, 115, 22, 0.14) 0%, rgba(30, 42, 82, 0.35) 50%, rgba(10, 14, 30, 0.95) 100%),
+                  linear-gradient(180deg, #111831 0%, #0c1224 100%);
+    }
+  </style>
+<script data-purpose="theme-init">
+  // Apply the saved theme before the page paints (dark is the default)
+  (function () { var t = 'dark'; try { t = localStorage.getItem('psdp-theme') || 'dark'; } catch (e) {}
+    document.documentElement.classList.toggle('dark', t !== 'light'); document.documentElement.classList.toggle('light', t === 'light'); })();
+</script>
+<style data-purpose="light-theme">
+    /* Light theme, matching the dashboard's: white panels, soft grey page, slate text, orange accent */
+    html.light { color-scheme: light; }
+    html.light body { background-color: #F7F9FC !important; color: #1E293B; }
+    html.light ::-webkit-scrollbar-track { background: #F7F9FC; }
+    html.light ::-webkit-scrollbar-thumb { background: #CBD5E1; }
+    html.light ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    html.light .glass-panel { background: #FFFFFF; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 1px 2px rgb(15 23 42 / .04), 0 6px 20px rgb(15 23 42 / .06); }
+    html.light .hero-briefing { background: radial-gradient(130% 120% at 85% 15%, rgba(234, 106, 42, .10) 0%, rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #FFFFFF 0%, #FFF8F2 100%); }
+    /* surfaces */
+    html.light [class~="bg-navy-900"], html.light [class~="bg-navy-900/80"], html.light [class~="bg-navy-900/90"], html.light [class~="bg-navy-950/90"] { background-color: #FFFFFF; }
+    html.light [class~="bg-navy-950/40"], html.light [class~="bg-navy-950/60"], html.light [class~="bg-navy-950/70"] { background-color: #F8FAFC; }
+    html.light [class~="bg-navy-950"] { background-color: #E9EEF5; }
+    html.light [class~="bg-navy-850"] { background-color: #F1F5F9; }
+    html.light [class~="bg-navy-800"] { background-color: #E9EEF5; }
+    html.light [class~="hover:bg-navy-800"]:hover { background-color: #EEF2F7; }
+    html.light [class~="from-navy-900"] { background-image: linear-gradient(180deg, #FFFFFF 0%, #FFF7ED 100%); }
+    html.light [class~="bg-slate-600"] { background-color: #94A3B8; }
+    html.light [class~="bg-blue-600/30"] { background-color: rgb(59 111 224 / .12); }
+    /* lines */
+    html.light [class*="border-navy-7"], html.light [class*="border-navy-8"] { border-color: #E6EAF1; }
+    html.light [class~="border-navy-700"] { border-color: #D9DFE9; }
+    html.light [class~="hover:border-navy-600"]:hover { border-color: #CBD5E1; }
+    /* text */
+    html.light [class~="text-white"]:not([class*="from-orange"]) { color: #0F172A; }
+    html.light [class~="text-slate-200"] { color: #1E293B; }
+    html.light [class~="text-slate-300"] { color: #334155; }
+    html.light [class~="text-slate-400"] { color: #64748B; }
+    html.light [class~="hover:text-white"]:hover { color: #0F172A; }
+    html.light [class~="text-amber-200"], html.light [class~="text-amber-300"], html.light [class~="text-amber-400"], html.light [class~="hover:text-amber-200"]:hover, html.light [class~="hover:text-amber-300"]:hover { color: #B45309; }
+    html.light [class~="text-orange-300"], html.light [class~="text-orange-400"], html.light [class~="hover:text-orange-300"]:hover { color: #C2410C; }
+    html.light [class~="text-sky-300"], html.light [class~="text-sky-400"] { color: #0369A1; }
+    html.light [class~="text-rose-300"], html.light [class~="text-rose-400"] { color: #BE123C; }
+    html.light [class~="text-purple-300"], html.light [class~="text-purple-400"] { color: #7E22CE; }
+    html.light [class~="text-indigo-300"] { color: #4338CA; }
+    html.light [class~="text-emerald-400"] { color: #047857; }
+    html.light [class~="text-blue-200"], html.light [class~="text-blue-400"] { color: #1D4ED8; }
+    html.light [class~="text-yellow-300"] { color: #A16207; }
+    html.light .group:hover [class*="group-hover:text-"] { color: #C2410C; }
+    html.light input::placeholder { color: #94A3B8; }
+  </style>
+<style data-purpose="shell">
+    #page-frame { border: 0; width: 100%; height: 100vh; display: block; background: #070a16; }
+    html.light #page-frame { background: #F7F9FC; }
+    body.presenting #sidebar { display: none; }
+  </style>
+</head>
+<body class="min-h-screen flex bg-navy-950 text-slate-200 antialiased selection:bg-orange-500/30 selection:text-orange-200">
+<!-- BEGIN: LeftSidebar -->
+<aside class="w-64 shrink-0 bg-navy-900 border-r border-navy-750/70 flex flex-col justify-between sticky top-0 h-screen overflow-y-auto z-40" data-purpose="persistent-navigation" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="p-5 flex items-center justify-between border-b border-navy-750/60">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-amber-700 flex items-center justify-center text-navy-950 font-black text-lg shadow-lg shadow-orange-500/25 ring-1 ring-white/20">
+          P
+        </div>
+<div>
+<div class="font-bold text-white text-base leading-tight tracking-tight flex items-center gap-1.5">
+            PSDP Pulse
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+</div>
+<div class="text-[11px] text-slate-400 leading-tight mt-0.5">Balochistan · Dev Intelligence</div>
+</div>
+</div>
+<button class="text-slate-400 hover:text-amber-300 p-1.5 rounded-lg hover:bg-navy-800 transition" title="Open external portal">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- Navigation Groups -->
+<nav class="p-3 space-y-6">
+<!-- MAIN Group -->
+<div>
+<div class="px-3 mb-2 text-[10px] font-bold tracking-wider text-slate-400 uppercase">Main</div>
+<ul class="space-y-1">
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="overview" href="summary.html">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Overview
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="projects" href="projects.html">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 6h16M4 10h16M4 14h10M4 18h7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              All projects
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="insights" href="insights.html">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Insights
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="command-center" href="app.html#dcc">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<circle cx="12" cy="12" r="3"></circle>
+</svg>
+              Command Center
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="provinces" href="app.html#compare">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Balochistan vs provinces
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="problematic" href="app.html#problems">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Problematic schemes
+            </a>
+</li>
+</ul>
+</div>
+<!-- PORTFOLIO ANALYSIS Group -->
+<div>
+<div class="px-3 mb-2 text-[10px] font-bold tracking-wider text-slate-400 uppercase">Portfolio Analysis</div>
+<ul class="space-y-1">
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="repeats" href="app.html#repeats">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Repeats &amp; duplicates
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="age" href="app.html#completion">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Age &amp; completion
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="legacy" href="app.html#legacy">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Legacy schemes
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="continuous" href="app.html#funding">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Continuous funding
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="root-causes" href="app.html#causes">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Root causes
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="districts" href="app.html#places">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Districts &amp; departments
+            </a>
+</li>
+</ul>
+</div>
+<!-- DECISIONS Group -->
+<div>
+<div class="px-3 mb-2 text-[10px] font-bold tracking-wider text-slate-400 uppercase">Decisions</div>
+<ul class="space-y-1">
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="recovery" href="app.html#recovery">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Recovery &amp; simulator
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="profile" href="app.html#profile">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Scheme profile
+            </a>
+</li>
+</ul>
+</div>
+</nav>
+</div>
+<div class="p-4 border-t border-navy-750/60 bg-navy-950/40 text-[11px] text-slate-400 flex items-center justify-between">
+<span>Year 2026-27</span>
+<button class="p-1.5 rounded-lg bg-navy-900 border border-navy-750 text-slate-300 hover:text-white hover:border-navy-600 transition" id="theme-toggle" title="Toggle theme" type="button"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+</aside>
+<!-- END: LeftSidebar -->
+<!-- BEGIN: PageFrame (dashboard pages, drawn by the dashboard code with the real data; its own sidebar is hidden) -->
+<main class="flex-1 min-w-0">
+<iframe id="page-frame" title="PSDP Pulse page" allow="fullscreen"></iframe>
+</main>
+<!-- END: PageFrame -->
+<script data-purpose="shell-navigation">
+  (function () {
+    var PAGES = ['dcc', 'compare', 'problems', 'repeats', 'completion', 'legacy', 'funding', 'causes', 'places', 'recovery', 'profile'];
+    var ACTIVE = 'active bg-gradient-to-r from-orange-500/20 to-amber-500/10 text-amber-200 border border-orange-500/40 shadow-sm shadow-orange-500/10'.split(' '), IDLE = ['text-slate-300', 'font-medium'];
+    var frame = document.getElementById('page-frame');
+    // ?scheme=ID opens that scheme's profile (links from All projects and other pages)
+    var scheme = (new URLSearchParams(location.search)).get('scheme');
+    // ?open=brief opens the leadership briefing, ?open=ai the assistant (buttons on the Overview page)
+    var openWhat = (new URLSearchParams(location.search)).get('open');
+    var pageOf = function () { var h = (location.hash || '').slice(1); return PAGES.indexOf(h) >= 0 ? h : 'dcc'; };
+    var theme = function () { return document.documentElement.classList.contains('light') ? 'light' : 'dark'; };
+    var mark = function (page) {
+      document.querySelectorAll('.nav-link').forEach(function (a) {
+        var on = a.getAttribute('href') === 'app.html#' + page;
+        ACTIVE.forEach(function (c) { a.classList.toggle(c, on); }); IDLE.forEach(function (c) { a.classList.toggle(c, !on); });
+        var i = a.querySelector('svg'); if (i) { i.classList.toggle('text-orange-400', on); i.classList.toggle('text-slate-400', !on); }
+        if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      });
+      document.title = (document.querySelector('.nav-link[aria-current]') || { textContent: 'PSDP Pulse' }).textContent.trim() + ' · PSDP Pulse';
+    };
+    var send = function (msg) { msg.psdp = 1; try { frame.contentWindow.postMessage(msg, '*'); } catch (e) {} };
+    // Messages come from the page frame only
+    window.addEventListener('message', function (e) {
+      if (e.source !== frame.contentWindow || !e.data || !e.data.psdp) return;
+      if (e.data.ready) { send({ theme: theme(), show: pageOf() }); if (scheme) { send({ scheme: scheme }); scheme = null; history.replaceState(null, '', location.pathname + '#profile'); } }
+      if (e.data.ready && openWhat) { send({ open: openWhat }); openWhat = null; history.replaceState(null, '', location.pathname + '#' + pageOf()); }
+      if (e.data.page && PAGES.indexOf(e.data.page) >= 0) { if (location.hash.slice(1) !== e.data.page) history.replaceState(null, '', '#' + e.data.page); mark(e.data.page); }
+      if (e.data.page === 'overview') location.href = 'summary.html';
+      if ('present' in e.data) document.body.classList.toggle('presenting', !!e.data.present); // the briefing fills the window
+      if (e.data.theme && e.data.theme !== theme()) setTheme(e.data.theme, false);
+    });
+    document.querySelectorAll('.nav-link').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var href = a.getAttribute('href') || ''; if (href.indexOf('app.html#') !== 0) return;
+        e.preventDefault(); var page = href.split('#')[1];
+        history.pushState(null, '', '#' + page); mark(page); send({ show: page });
+      });
+    });
+    window.addEventListener('popstate', function () { mark(pageOf()); send({ show: pageOf() }); });
+    var setTheme = function (t, tell) {
+      document.documentElement.classList.toggle('light', t === 'light'); document.documentElement.classList.toggle('dark', t !== 'light');
+      try { localStorage.setItem('psdp-theme', t); } catch (e) {}
+      if (tell) send({ theme: t });
+    };
+    var tbtn = document.getElementById('theme-toggle');
+    if (tbtn) tbtn.addEventListener('click', function () { setTheme(theme() === 'light' ? 'dark' : 'light', true); });
+    mark(pageOf());
+    frame.src = 'local-preview.html?embed=1#' + pageOf();
+  })();
+</script>
+</body></html>

@@ -14,6 +14,30 @@ px.show = (tab) => {
   dash.setLink(tab);
 };
 document.querySelectorAll('.px-tab').forEach((b) => b.addEventListener('click', () => px.show(b.dataset.tab)));
+// Shown inside app.html (the design shell): hide this page's own sidebar, tell the shell which page is open,
+// and follow the shell's page and theme choices. Messages are accepted from the parent window only.
+px.embed = window.parent !== window && /[?&]embed\b/.test(location.search);
+if (px.embed) {
+  document.documentElement.classList.add('px-embed');
+  const tell = (msg) => { try { window.parent.postMessage(Object.assign({ psdp: 1 }, msg), '*'); } catch (e) { /* no shell */ } };
+  const show0 = px.show;
+  px.show = (tab) => { show0(tab); tell({ page: tab }); };
+  window.addEventListener('message', (e) => {
+    if (e.source !== window.parent || !e.data || !e.data.psdp) return;
+    if (e.data.show && document.getElementById(e.data.show)) px.show(e.data.show);
+    if (e.data.scheme) px.open(String(e.data.scheme));
+    if (e.data.open === 'brief' && window.iq && iq.openBrief) iq.openBrief();
+    if (e.data.open === 'ai' && window.iq && iq.openAi) iq.openAi();
+    if (e.data.theme && e.data.theme !== dash.params().theme) dash.setParams({ theme: e.data.theme === 'light' ? 'light' : 'dark' });
+  });
+  let theme = null;
+  // "ready" goes out after the first render with data, so a scheme sent by the shell opens only once the data exists
+  let ready = false;
+  dash.onData(() => {
+    if (!ready) { ready = true; tell({ ready: true }); }
+    const t = dash.params().theme === 'light' ? 'light' : 'dark'; if (t !== theme) { theme = t; tell({ theme: t }); }
+  });
+}
 const start = (location.hash || '').slice(1);
 if (start && document.getElementById(start) && document.getElementById(start).classList.contains('px-page')) px.show(start);
 
@@ -29,52 +53,16 @@ document.querySelectorAll('.px-table th[data-sort]').forEach((th) => th.addEvent
   dash.setParams({ sort: k, dir: p.sort === k && p.dir !== 'asc' ? 'asc' : 'desc' });
 }));
 
-// Filters
-const pxFilters = [['f-division', 'division', 'All divisions'], ['f-district', 'district', 'All districts'], ['f-dept', 'dept', 'All departments'], ['f-sector', 'sector', 'All sectors'],
-  ['f-status', 'status', 'All statuses'], ['f-risk', 'risk', 'All classes'], ['f-init', 'first_fy', 'All years', 'init'], ['f-age', 'age_band', 'All ages', 'age'],
-  ['f-costb', 'cost_band', 'All sizes', 'costb'], ['f-fpb', 'fp_band', 'Any progress', 'fpb'], ['f-fc', 'forecast_bucket', 'Any forecast', 'fc'], ['f-cont', 'continuity', 'Any pattern', 'cont']];
-const pxOrder = { age_band: ['< 2 yrs', '2–5 yrs', '5–10 yrs', '10–15 yrs', '> 15 yrs'], cost_band: ['< 50M', '50–250M', '250M–1Bn', '1–5Bn', '> 5Bn'],
-  fp_band: ['< 25%', '25–50%', '50–80%', '80–99%', '≥ 99%', 'n/a'], risk: ['Red', 'Orange', 'Yellow', 'Green', 'Grey', 'Left PSDP'],
-  forecast_bucket: ['Within 1 year', '1–3 years', '3–5 years', '5–10 years', 'Beyond 10 years', 'No reliable forecast', 'Not in 2026-27 PSDP'] };
-pxFilters.forEach(([name, field, all, param]) => dash.draw(name, (sel) => {
-  const rows = px.ok('register') || [];
-  let vals = Array.from(new Set(rows.map((r) => r[field]).filter((v) => v != null && v !== '')));
-  vals = pxOrder[field] ? pxOrder[field].filter((v) => vals.includes(v)) : vals.sort(d3.ascending);
-  const key = param || field;
-  sel.replaceChildren(new Option(all, ''), ...vals.map((v) => new Option(v, v)));
-  sel.value = dash.params()[key] || '';
-  sel.onchange = () => dash.setParams({ [key]: sel.value || '' });
-}));
-document.querySelectorAll('#f-fy').forEach((s) => s.addEventListener('change', () => dash.setParams({ fy: s.value || '' })));
-// Search box: clear button, '/' to focus, Escape to clear, example chips
-document.querySelectorAll('#f-qclear').forEach((b) => b.addEventListener('click', () => { const i = document.getElementById('f-q'); if (i) { i.value = ''; i.focus(); } dash.setParams({ q: '' }); }));
-document.querySelectorAll('.px-qtry').forEach((b) => b.addEventListener('click', () => { const i = document.getElementById('f-q'); if (i) i.value = b.dataset.q; dash.setParams({ q: b.dataset.q }); }));
-document.addEventListener('keydown', (e) => {
-  const i = document.getElementById('f-q'); if (!i) return;
-  if (e.key === '/' && document.activeElement !== i && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) { e.preventDefault(); i.focus(); }
-  if (e.key === 'Escape' && document.activeElement === i) { i.value = ''; dash.setParams({ q: '' }); }
-});
-document.querySelectorAll('#f-q').forEach((inp) => {
-  let t = null;
-  inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => dash.setParams({ q: inp.value.trim() }), 350); });
-});
 document.querySelectorAll('#sim-budget').forEach((inp) => inp.addEventListener('change', () => { if (inp.value === '' || inp.validity.valid) dash.setParams({ budget: inp.value || '0' }); }));
 document.querySelectorAll('#sim-rule').forEach((s) => s.addEventListener('change', () => dash.setParams({ rule: s.value })));
-document.querySelectorAll('#f-reset').forEach((b) => b.addEventListener('click', () => {
-  const keep = dash.params();
-  dash.resetParams();
-  dash.setParams({ scheme: keep.scheme || '' });
-}));
 dash.onData(() => {
   const p = dash.params();
   const set = (sel, v) => document.querySelectorAll(sel).forEach((el) => { if (document.activeElement !== el) el.value = v; });
-  set('#f-fy', p.fy || ''); set('#f-q', p.q || ''); set('#sim-budget', p.budget || ''); set('#sim-rule', p.rule || 'near');
+  set('#sim-budget', p.budget || ''); set('#sim-rule', p.rule || 'near');
   document.querySelectorAll('#reg-chips .px-chip').forEach((b) => b.classList.toggle('on', (b.dataset.preset || '') === (p.preset || '')));
   document.querySelectorAll('#metric-chips .px-chip').forEach((b) => b.classList.toggle('on', b.dataset.metric === (p.metric || 'alloc')));
   document.querySelectorAll('.px-table th[data-sort]').forEach((th) => th.classList.toggle('sorted', th.dataset.sort === (p.sort || 'pdi')));
   document.querySelectorAll('#p-empty').forEach((el) => { el.hidden = !!p.scheme; });
-  document.querySelectorAll('#f-qclear').forEach((el) => { el.hidden = !(p.q || '').trim(); });
-  document.querySelectorAll('.px-qhint').forEach((el) => { el.hidden = !!(p.q || '').trim(); });
   document.querySelectorAll('.px-pl').forEach((el) => { el.hidden = el.dataset.pl !== (p.preset || ''); });
 });
 
@@ -153,11 +141,17 @@ dash.draw('f-active', (el) => {
 // Tables: cols = [{f, fmt, cls, cell(td, r)}]
 px.table = (tb, src, cols, o = {}) => {
   const d = dash.data(src);
+  const tbl = tb.closest('table'); if (tbl) tbl._tbzFeed = null;
   tb.replaceChildren();
   const msg = (t) => { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = cols.length; td.textContent = t; };
   if (d.status !== 'ok' || !d.data) { msg(d.status === 'error' ? 'This table could not load.' : '—'); return; }
-  const rows = o.limit ? d.data.slice(0, o.limit) : d.data;
+  // Year filter: scheme lists keep only schemes in the chosen PSDP book
+  const fy = dash.params().fy; let data = d.data;
+  if (fy && data.length && ('in_' + fy) in data[0]) data = data.filter((r) => r['in_' + fy] === 1);
+  const rows = o.limit ? data.slice(0, o.limit) : data;
   if (!rows.length) { msg(o.empty || 'Nothing under these filters.'); return; }
+  // Large tables go straight to the table grid (tabs.js), which draws only the rows on screen
+  if (tbl && window.pxGrid && rows.length > 400) { window.pxGrid.feed(tbl, rows, cols, o.open ? (r) => px.open(o.open(r)) : null); return; }
   rows.forEach((r) => {
     const tr = tb.insertRow(); if (o.key) tr.dataset.key = r[o.key];
     if (o.open) tr.addEventListener('click', () => px.open(o.open(r)));

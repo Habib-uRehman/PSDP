@@ -381,13 +381,84 @@ iq.ask = (q) => { q = String(q || '').trim(); if (!q) return; iq.openAi(); iq.lo
   const bd = document.querySelector('.iq-ai-body'); if (bd) requestAnimationFrame(() => { const qs = bd.querySelectorAll('.iq-q'); const last = qs[qs.length - 1]; if (last && last.scrollIntoView) last.scrollIntoView({ block: 'start', behavior: iq.RM() ? 'auto' : 'smooth' }); }); };
 iq.clearAi = () => { iq.log = []; dash.draw('iq-ai-log'); document.querySelectorAll('#iq-qs').forEach((x) => { x.open = true; }); document.querySelectorAll('#iq-ai').forEach((x) => x.classList.remove('has-log')); };
 iq.slide = 1;
-iq.go = (n) => { const S = document.querySelectorAll('.iq-slide'); if (!S.length) return; iq.slide = Math.max(1, Math.min(S.length, n));
-  S.forEach((s, i) => { s.hidden = i + 1 !== iq.slide; });
+// Slides skipped for the chosen year / province (no data in the sources) carry data-skip
+iq.active = () => Array.from(document.querySelectorAll('.iq-slide')).filter((s) => !s.dataset.skip);
+iq.go = (n) => { const all = document.querySelectorAll('.iq-slide'), S = iq.active(); if (!S.length) return; iq.slide = Math.max(1, Math.min(S.length, n));
+  all.forEach((s) => { s.hidden = s !== S[iq.slide - 1]; });
+  const nav = document.querySelector('.iq-dots');
+  if (nav && nav.children.length !== S.length) nav.replaceChildren(...S.map((s, i) => { const d = document.createElement('button'); d.type = 'button'; d.className = 'iq-dot'; d.setAttribute('aria-label', 'Slide ' + (i + 1)); d.addEventListener('click', () => iq.go(i + 1)); return d; }));
   document.querySelectorAll('.iq-dot').forEach((d, i) => { if (i + 1 === iq.slide) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current'); });
   document.querySelectorAll('#iq-b-prev').forEach((b) => { b.disabled = iq.slide === 1; }); document.querySelectorAll('#iq-b-next').forEach((b) => { b.disabled = iq.slide === S.length; });
   const cur = S[iq.slide - 1]; if (cur) cur.querySelectorAll('[data-draw]').forEach((e) => dash.draw(e.dataset.draw)); };
-iq.openBrief = () => { const b = iq.dlg('iq-brief'); if (!b) return; b.hidden = false; document.querySelectorAll('.px').forEach((p) => p.classList.add('iq-briefing')); iq.go(iq.slide || 1); const f = b.querySelector('.iq-b-stage'); if (f) f.focus(); };
-iq.closeBrief = () => { const b = iq.dlg('iq-brief'); if (!b || b.hidden) return; if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); b.hidden = true; document.querySelectorAll('.px').forEach((p) => p.classList.remove('iq-briefing')); };
+// Briefing setup: year, province and Balochistan filters, asked before the slides. The dashboard's own filters are
+// saved when the briefing starts and put back when it closes.
+iq.B_KEYS = ['fy', 'division', 'district', 'dept', 'sector', 'iqp'];
+iq.present = (on) => { if (px.embed) { try { window.parent.postMessage({ psdp: 1, present: on }, '*'); } catch (e) { /* no shell */ } } };
+iq.bChoice = () => { const v = (id) => (iq.dlg(id) || {}).value || '';
+  return { year: v('iq-b-year'), prov: v('iq-b-prov') || 'Balochistan', division: v('iq-b-division'), district: v('iq-b-district'), dept: v('iq-b-dept'), sector: v('iq-b-sector') }; };
+// Which slides have data for a choice: province figures exist for 2026-27 only; risk, policy and the year slide use the Balochistan books
+iq.bSkip = (c) => { const other = c.year === '2425' || c.year === '2526', notB = c.prov !== 'all' && c.prov !== 'Balochistan';
+  return { '1': other || notB, y: notB, '2': other, '3': other, '4': other, '5': other, '6': other, '7': other, '8': other || notB, '9': other || notB, '10': other }; };
+iq.bFill = () => {
+  const reg = px.ok('register') || [], c = iq.bChoice();
+  ['division', 'district', 'dept', 'sector'].forEach((k) => { const s = iq.dlg('iq-b-' + k); if (!s) return; const cur = s.value;
+    const vals = Array.from(new Set(reg.filter((r) => ['division', 'district', 'dept', 'sector'].every((j) => j === k || !c[j] || r[j] === c[j])).map((r) => r[k]).filter(Boolean))).sort();
+    s.replaceChildren(new Option('All', ''), ...vals.map((x) => new Option(x, x))); s.value = vals.includes(cur) ? cur : '';
+    s.disabled = c.prov !== 'all' && c.prov !== 'Balochistan'; });
+  const sk = iq.bSkip(iq.bChoice()), n = Object.values(sk).filter((x) => !x).length, st = iq.dlg('iq-b-start'), note = iq.dlg('iq-b-setnote'), cc = iq.bChoice();
+  const yl = { '': 'all three years', 2425: '2024-25', 2526: '2025-26', 2627: '2026-27' }[cc.year];
+  if (st) st.disabled = n === 0;
+  if (note) note.textContent = n === 0 ? `The sources have no ${yl} figures for ${cc.prov}: province figures exist for 2026-27 only.` :
+    `${n} slides. ` + ((cc.year === '2425' || cc.year === '2526') ? 'Province comparisons, risk classes and the policy package exist for 2026-27 only, so this briefing shows the year in numbers.' : cc.prov !== 'all' && cc.prov !== 'Balochistan' ? `Scheme-level slides use the Balochistan books, so ${cc.prov} is shown in the province comparisons.` : 'Area and department filters apply to the Balochistan scheme slides; province figures are province-wide.');
+};
+iq.bSetup = (on) => { const b = iq.dlg('iq-brief'), s = iq.dlg('iq-b-setup'); if (!b || !s) return; s.hidden = !on; b.classList.toggle('iq-setup', on); if (on) { iq.bFill(); const y = iq.dlg('iq-b-year'); if (y) y.focus(); } };
+iq.bStart = () => {
+  const c = iq.bChoice(), sk = iq.bSkip(c);
+  if (!iq.bPrev) { const p = dash.params(); iq.bPrev = Object.fromEntries(iq.B_KEYS.map((k) => [k, p[k] || ''])); }
+  const notB = c.prov !== 'all' && c.prov !== 'Balochistan';
+  dash.setParams({ fy: c.year, division: notB ? '' : c.division, district: notB ? '' : c.district, dept: notB ? '' : c.dept, sector: notB ? '' : c.sector, iqp: notB ? c.prov : 'Balochistan' });
+  document.querySelectorAll('.iq-slide').forEach((s) => { if (sk[s.dataset.n]) s.dataset.skip = '1'; else delete s.dataset.skip; });
+  const yl = { '': 'All years', 2425: '2024-25', 2526: '2025-26', 2627: '2026-27' }[c.year];
+  const parts = [yl, c.prov === 'all' ? 'All provinces' : c.prov].concat(notB ? [] : [c.division, c.district, c.dept, c.sector].filter(Boolean));
+  const sc = iq.dlg('iq-b-scope'); if (sc) sc.textContent = ' · ' + parts.join(' · ');
+  iq.bSetup(false); iq.go(1); const f = iq.dlg('iq-brief').querySelector('.iq-b-stage'); if (f) f.focus();
+};
+iq.openBrief = () => { const b = iq.dlg('iq-brief'); if (!b) return; b.hidden = false; document.querySelectorAll('.px').forEach((p) => p.classList.add('iq-briefing')); iq.present(true);
+  const p = dash.params(); const set = (id, v) => { const e = iq.dlg(id); if (e) e.value = v; };
+  set('iq-b-year', p.fy || '2627'); set('iq-b-prov', 'Balochistan'); ['division', 'district', 'dept', 'sector'].forEach((k) => set('iq-b-' + k, p[k] || ''));
+  iq.bSetup(true); };
+iq.closeBrief = () => { const b = iq.dlg('iq-brief'); if (!b || b.hidden) return; if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); b.hidden = true; document.querySelectorAll('.px').forEach((p) => p.classList.remove('iq-briefing'));
+  if (iq.bPrev) { dash.setParams(iq.bPrev); iq.bPrev = null; } iq.bSetup(false); iq.present(false); };
+// The year in numbers (Balochistan books): one book, or the three side by side
+dash.draw('iq-b-year', (el) => {
+  const flt = px.ok('flt'), books = px.ok('books') || []; if (!flt) { el.textContent = '—'; return; }
+  const p = dash.params(), B = [['2425', 2024, '2024-25', '2526'], ['2526', 2025, '2025-26', '2627'], ['2627', 2026, '2026-27', null]];
+  const filtered = ['division', 'district', 'dept', 'sector'].some((k) => p[k]);
+  const n = (x) => Number(x) || 0, bn = (m) => px.f1(m / 1000);
+  const st = (b, y, nxt, lab) => { const s = flt.filter((r) => r['in_' + b] === 1), nw = s.filter((r) => r.id_year === y);
+    const both = nxt ? s.filter((r) => r['in_' + nxt] === 1) : [];
+    return { lab, n: s.length, nw: nw.length, alloc: s.reduce((a, r) => a + n(r['alloc_' + b]), 0), tf: s.reduce((a, r) => a + n(r['cost_' + b]) - n(r['exp_' + b]) - n(r['alloc_' + b]), 0),
+      spent: nxt ? both.reduce((a, r) => a + n(r['exp_' + nxt]) - n(r['exp_' + b]), 0) : 0, pr: books.find((x) => x.book === lab) }; };
+  const S = B.filter((x) => !p.fy || x[0] === p.fy).map((x) => st(x[0], x[1], x[3], x[2]));
+  const e = iq.dlg('iq-b-ye'), t = iq.dlg('iq-b-yt');
+  if (e) e.textContent = 'PSDP Balochistan · ' + (S.length === 1 ? S[0].lab : '2024-25 to 2026-27') + (filtered ? ' · filtered' : '');
+  if (t) t.textContent = S.length === 1 ? `${S[0].lab} in numbers` : 'Three years in numbers';
+  el.replaceChildren();
+  if (S.length === 1) { const s = S[0], g = document.createElement('div'); g.className = 'iq-bks iq-bks4';
+    const tile = (l, v, sub) => { const d = document.createElement('div'); d.className = 'iq-bk'; const a = document.createElement('span'); a.textContent = l; const b = document.createElement('b'); b.textContent = v; const c = document.createElement('small'); c.textContent = sub; d.append(a, b, c); g.appendChild(d); };
+    tile('Schemes', px.f0(s.n), `${px.f0(s.nw)} new · ${px.f0(s.n - s.nw)} ongoing`);
+    tile(`Allocation ${s.lab}`, 'PKR ' + bn(s.alloc) + ' Bn', !filtered && s.pr && s.pr.alloc_gob_bn != null ? `GoB ${px.f1(s.pr.alloc_gob_bn)} · FPA ${px.f1(s.pr.alloc_fpa_bn)} (printed)` : 'sum of the scheme rows');
+    tile(`Throw-forward after ${s.lab}`, 'PKR ' + bn(s.tf) + ' Bn', `${s.alloc ? px.f1(s.tf / s.alloc) : '—'} years of this allocation`);
+    tile(`Spent during ${s.lab}`, 'PKR ' + bn(s.spent) + ' Bn', s.lab === '2026-27' ? 'not yet reported in the books' : 'from the next book');
+    el.appendChild(g); return; }
+  const tb = document.createElement('table'); tb.className = 'iq-b-ytab'; // a plain slide table, not a searchable grid
+  tb.innerHTML = '<thead><tr><th></th>' + S.map((s) => `<th class="n">${s.lab}</th>`).join('') + '</tr></thead>';
+  const body = tb.createTBody(), row = (l, f) => { const tr = body.insertRow(); tr.insertCell().textContent = l; S.forEach((s) => { const c = tr.insertCell(); c.className = 'n'; c.textContent = f(s); }); };
+  row('Schemes', (s) => px.f0(s.n)); row('New / ongoing', (s) => `${px.f0(s.nw)} / ${px.f0(s.n - s.nw)}`); row('Allocation (PKR Bn)', (s) => bn(s.alloc));
+  row('Spent during the year (PKR Bn)', (s) => (s.lab === '2026-27' ? '0.0 (not yet reported)' : bn(s.spent))); row('Throw-forward after the year (PKR Bn)', (s) => bn(s.tf));
+  row('Years of throw-forward at that allocation', (s) => (s.alloc ? px.f1(s.tf / s.alloc) : '—'));
+  el.appendChild(tb);
+});
 iq.closeAll = () => { const k = iq.dlg('iq-k'); if (k && k.open) k.close(); iq.closeBrief(); };
 iq.mobile = () => window.matchMedia && matchMedia('(max-width: 900px)').matches;
 iq.toggleSide = () => { const c = iq.dlg(iq.mobile() ? 'iq-nav' : 'iq-side'); if (c) c.checked = !c.checked; };
@@ -411,6 +482,10 @@ document.querySelectorAll('#iq-b-prev').forEach((b) => b.addEventListener('click
 document.querySelectorAll('#iq-b-next').forEach((b) => b.addEventListener('click', () => iq.go(iq.slide + 1)));
 document.querySelectorAll('.iq-dot').forEach((d, i) => d.addEventListener('click', () => iq.go(i + 1)));
 document.querySelectorAll('#iq-b-close').forEach((b) => b.addEventListener('click', iq.closeBrief));
+document.querySelectorAll('#iq-b-set').forEach((b) => b.addEventListener('click', () => iq.bSetup(true)));
+document.querySelectorAll('#iq-b-start').forEach((b) => b.addEventListener('click', iq.bStart));
+document.querySelectorAll('#iq-b-cancel').forEach((b) => b.addEventListener('click', () => { if (iq.active().length && iq.bPrev) iq.bSetup(false); else iq.closeBrief(); }));
+document.querySelectorAll('#iq-b-setup select').forEach((s) => s.addEventListener('change', iq.bFill));
 document.querySelectorAll('#iq-b-fs').forEach((b) => b.addEventListener('click', () => { const el = iq.dlg('iq-brief'); if (!el) return; if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen().catch(() => {}); }));
 document.querySelectorAll('#iq-ind button').forEach((b) => b.addEventListener('click', () => dash.setParams({ iqind: b.dataset.ind })));
 document.addEventListener('keydown', (e) => {
@@ -418,6 +493,7 @@ document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); iq.openK(); return; }
   const br = iq.dlg('iq-brief');
   if (br && !br.hidden) {
+    if (br.classList.contains('iq-setup')) { if (e.key === 'Escape') iq.closeBrief(); return; } // setup form: keys go to the form
     if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); iq.go(iq.slide + 1); }
     else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); iq.go(iq.slide - 1); }
     else if (e.key === 'Home') iq.go(1); else if (e.key === 'End') iq.go(99);

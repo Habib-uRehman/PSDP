@@ -15,21 +15,17 @@ const pxVal = (name, src, field, fmt) => dash.draw(name, (el) => {
 const pxRows = (el, rows) => { el.replaceChildren(); rows.forEach(([k, val, note]) => { const r = document.createElement('span'); r.className = 'px-r';
   const a = document.createElement('span'); a.textContent = k; const b = document.createElement('b'); b.textContent = val; r.append(a, b);
   if (note) { const n = document.createElement('i'); n.textContent = note; b.appendChild(n); } el.appendChild(r); }); };
-const pxBookRows = (name, field, fmt, unit) => dash.draw(name, (el) => {
-  const rows = px.ok('books'); if (!rows) { el.replaceChildren(); return; }
-  const s = rows.slice().sort((a, b) => a.order - b.order);
-  pxRows(el, s.map((r, i) => [`PSDP ${r.book}`, fmt(r[field]) + unit, i ? (r[field] >= s[i - 1][field] ? ' \u25b2' : ' \u25bc') : '']));
-});
-pxBookRows('kb-schemes', 'schemes', px.f0, '');
-pxBookRows('kb-cost', 'cost_bn', px.f1, ' Bn');
-pxBookRows('kb-tf', 'throw_fwd_bn', px.f1, ' Bn');
-dash.draw('kb-spent', (el) => {
-  el.replaceChildren(); const k = px.ok('kpi'); if (!k || !k.length) return;
-  const r = k[0], share = r.cost_bn ? r.exp_bn / r.cost_bn : 0;
-  pxRows(el, [['Allocated 2026-27', px.f1(r.alloc_bn) + ' Bn'], ['Share of approved cost spent', Math.round(share * 100) + '%']]);
-  const bar = document.createElement('span'); bar.className = 'px-bigbar'; const fill = document.createElement('span'); bar.appendChild(fill); el.appendChild(bar);
-  requestAnimationFrame(() => { fill.style.width = Math.min(100, share * 100) + '%'; });
-});
+// PSDP 2026-27 summary: printed Grand Total (books.json, 2026-27 row), GoB and FPA lines
+const px27 = () => { const rows = px.ok('books'); return rows ? rows.find((r) => r.book === '2026-27') : null; };
+const px2 = d3.format(',.2f');
+[['s-tf', 'tf_total_bn'], ['s-alloc-gob', 'alloc_gob_bn'], ['s-alloc-all', 'alloc_total_bn'], ['s-exp', 'exp_bn']].forEach(([n, f]) => dash.draw(n, (el) => {
+  const r = px27(); el.textContent = r && r[f] != null ? px.f1(r[f]) : '\u2014'; }));
+const pxSumRows = (name, fn) => dash.draw(name, (el) => { const r = px27(); if (!r) { el.replaceChildren(); return; } pxRows(el, fn(r)); });
+const pxPct = (a, b) => Math.round(a / b * 100) + '%';
+pxSumRows('sr-tf', (r) => [['GoB', px2(r.tf_gob_bn) + ' Bn'], ['FPA', px2(r.tf_fpa_bn) + ' Bn'], ['Years at this year’s allocation', px.f1(r.tf_total_bn / r.alloc_total_bn)]]);
+pxSumRows('sr-alloc-gob', (r) => [['GoB allocation', px2(r.alloc_gob_bn) + ' Bn'], ['Share of total allocation', pxPct(r.alloc_gob_bn, r.alloc_total_bn)], ['Share of GoB remaining cost funded', pxPct(r.alloc_gob_bn, r.tf_gob_bn + r.alloc_gob_bn)]]);
+pxSumRows('sr-alloc-all', (r) => [['GoB', px2(r.alloc_gob_bn) + ' Bn'], ['FPA', px2(r.alloc_fpa_bn) + ' Bn'], ['GoB + FPA', px2(r.alloc_total_bn) + ' Bn']]);
+pxSumRows('sr-exp', (r) => [['GoB', px2(r.exp_gob_bn) + ' Bn'], ['FPA', px2(r.exp_fpa_bn) + ' Bn'], ['Financial progress', Math.round(r.fin_achv * 100) + '% \u2192 ' + Math.round(r.fin_target * 100) + '% after 2026-27']]);
 // Meters on the small cards
 const pxMeter = (name, num, den, label) => dash.draw(name, (el) => {
   el.replaceChildren(); const k = px.ok('kpi'); if (!k || !k.length || !k[0][den]) return;
@@ -38,15 +34,13 @@ const pxMeter = (name, num, den, label) => dash.draw(name, (el) => {
   const t = document.createElement('span'); t.className = 'px-ml'; t.textContent = `${Math.round(share * 1000) / 10}% ${label}`;
   el.append(track, t); requestAnimationFrame(() => { fill.style.width = Math.min(100, share * 100) + '%'; });
 });
-pxMeter('m-done', 'completed', 'unique', 'of all Project IDs');
-pxMeter('m-on', 'ongoing', 'unique', 'of all Project IDs');
+pxMeter('m-on', 'ongoing', 'n27', 'of 2026-27 schemes');
+pxMeter('m-new', 'newsch', 'n27', 'of 2026-27 schemes');
 pxMeter('m-prob', 'problem', 'ongoing', 'of ongoing schemes');
-pxMeter('m-stall', 'stalled', 'ongoing', 'of ongoing schemes');
 pxMeter('m-p5', 'pending5', 'ongoing', 'of ongoing schemes');
-pxMeter('m-fp', 'fundedpoor', 'ongoing', 'of ongoing schemes');
-[['o-rem', 'remaining_bn', px.f1], ['o-years', 'years', px.f1], ['o-prob', 'problem', px.f0], ['k-unique', 'unique', px.f0], ['k-cost', 'cost_bn', px.f1], ['k-exp', 'exp_bn', px.f1],
- ['k-rem', 'remaining_bn', px.f1], ['k-done', 'completed', px.f0], ['k-on', 'ongoing', px.f0], ['k-prob', 'problem', px.f0], ['k-red', 'red', px.f0], ['k-stall', 'stalled', px.f0],
- ['k-dup', 'dup', px.f0], ['k-p5', 'pending5', px.f0], ['k-fp', 'fundedpoor', px.f0], ['k-yrs', 'years', px.f1]].forEach(([n, f, fmt]) => pxVal(n, 'kpi', f, fmt));
+[['o-rem', 'remaining_bn', px.f1], ['o-years', 'years', px.f1], ['o-prob', 'problem', px.f0], ['k-n27', 'n27', px.f0], ['k-new', 'newsch', px.f0],
+ ['k-rem', 'remaining_bn', px.f1], ['k-on', 'ongoing', px.f0], ['k-prob', 'problem', px.f0], ['k-red', 'red', px.f0],
+ ['k-dup', 'dup', px.f0], ['k-p5', 'pending5', px.f0], ['k-yrs', 'years', px.f1]].forEach(([n, f, fmt]) => pxVal(n, 'kpi', f, fmt));
 [['f-incons', 'faccel', 'inconsistent', px.f0], ['a-n', 'faccel', 'schemes', px.f0], ['a-need', 'faccel', 'annual_need_bn', px.f1], ['a-now', 'faccel', 'alloc_now_bn', px.f1], ['a-extra', 'faccel', 'extra_bn', px.f1],
  ['c-fp', 'contk', 'fundedpoor', px.f0], ['c-inact', 'contk', 'alloc_inactive_bn', px.f1], ['s-n', 'simsum', 'funded', px.f0], ['s-used', 'simsum', 'used_bn', px.f1], ['s-val', 'simsum', 'value_bn', px.f1]]
   .forEach(([n, s, f, fmt]) => pxVal(n, s, f, fmt));
@@ -58,22 +52,19 @@ dash.draw('c-classes', (el) => {
     valText: (r) => `${px.f0(r.schemes)} · ${px.f1(r.need_bn)} Bn`, tip: (r) => `${r.risk}: ${px.f0(r.schemes)} schemes, PKR ${px.f1(r.need_bn)} Bn to fund`,
     click: (r) => { dash.setParams({ risk: r.risk, preset: '' }); px.show('problems'); } });
 });
-dash.draw('c-trend', (el) => {
-  const d = dash.data('books'); if (d.status !== 'ok' || !d.data.length) return px.fail(el, 'books');
+dash.draw('c-split', (el) => {
+  const r = px27(); if (!r) return px.fail(el, 'books');
   el.replaceChildren();
-  const rows = d.data.slice().sort((a, b) => a.order - b.order);
-  const ser = [{ k: 'throw_fwd_bn', n: 'Throw-forward', c: 'var(--px-blue)' }, { k: 'alloc_bn', n: 'Allocation', c: 'var(--px-muted)' }];
-  const W = Math.max(280, el.clientWidth), H = 220, b = 24, t = 20;
-  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Throw-forward and allocation by PSDP book');
-  const x0 = d3.scaleBand().domain(rows.map((r) => r.book)).range([4, W - 4]).padding(0.25), x1 = d3.scaleBand().domain(ser.map((s) => s.k)).range([0, x0.bandwidth()]).padding(0.08);
-  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.throw_fwd_bn) * 1.1]).range([H - b, t]); const tip = px.tip(el);
-  rows.forEach((r) => ser.forEach((s) => { const v = r[s.k];
-    svg.append('rect').attr('class', 'px-bar').attr('x', x0(r.book) + x1(s.k)).attr('width', x1.bandwidth()).attr('y', y(0)).attr('height', 0).attr('rx', 4).style('fill', s.c).style('cursor', 'pointer')
-      .on('mousemove', (ev) => tip.show(ev, `${r.book} · ${s.n}: PKR ${px.f1(v)} Bn  ·  click to filter to this book`)).on('mouseleave', () => tip.hide())
-      .on('click', () => { const fy = r.book.replace(/^20(\d\d)-(\d\d)$/, '$1$2'); dash.setParams({ fy: dash.params().fy === fy ? '' : fy }); })
-      .transition().duration(600).ease(d3.easeCubicOut).attr('y', y(v)).attr('height', y(0) - y(v));
-    svg.append('text').attr('class', 'px-val').attr('x', x0(r.book) + x1(s.k) + x1.bandwidth() / 2).attr('y', y(v) - 5).attr('text-anchor', 'middle').text(px.f0(Math.round(v))); }));
-  svg.append('g').selectAll('text').data(rows).join('text').attr('x', (r) => x0(r.book) + x0.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').text((r) => r.book);
+  const rows = [['Approved cost', r.cost_gob_bn, r.cost_fpa_bn], ['Spent to June 2026', r.exp_gob_bn, r.exp_fpa_bn], ['Allocation 2026-27', r.alloc_gob_bn, r.alloc_fpa_bn], ['Throw-forward after 2026-27', r.tf_gob_bn, r.tf_fpa_bn]];
+  const W = Math.max(280, el.clientWidth), lw = Math.min(190, W * 0.38), vw = 64, rh = 44, H = rows.length * rh + 6;
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (d) => d[1] + d[2])]).range([0, W - lw - vw]); const tip = px.tip(el);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'PSDP 2026-27 Grand Total by GoB and FPA');
+  rows.forEach(([lab, g, f], i) => { const y = i * rh + 8;
+    svg.append('text').attr('x', 0).attr('y', y + 17).text(lab);
+    [[0, g, 'GoB', 'var(--px-blue)'], [g, f, 'FPA', 'var(--px-orange)']].forEach(([x0, v, n, c]) => svg.append('rect').attr('class', 'px-bar').attr('x', lw + x(x0)).attr('y', y).attr('height', 24).attr('rx', 3).style('fill', c).attr('width', 0)
+      .on('mousemove', (ev) => tip.show(ev, `${lab} · ${n}: PKR ${px2(v)} Bn (${Math.round(v / (g + f) * 100)}%)`)).on('mouseleave', () => tip.hide())
+      .transition().duration(600).ease(d3.easeCubicOut).attr('width', x(v)));
+    svg.append('text').attr('class', 'px-val').attr('x', lw + x(g + f) + 6).attr('y', y + 17).text(px.f1(g + f)); });
 });
 
 // Module 1: register
@@ -81,7 +72,7 @@ dash.draw('reg-count', (el) => { const rows = px.ok('regview'); el.textContent =
 dash.draw('t-reg', (tb) => px.table(tb, 'regview', [
   { f: 'title', cell: px.scheme }, { f: 'district' }, { f: 'dept' }, { f: 'first_fy' }, { f: 'cost_latest', fmt: px.f1, cls: 'n' }, { f: 'exp_latest', fmt: px.f1, cls: 'n' },
   { cls: 'n na', cell: (td) => { td.textContent = 'Not reported'; } }, { f: 'delay_yrs', fmt: px.f1, cls: 'n' }, { f: 'pdi', fmt: px.f1, cls: 'n' },
-  { f: 'risk', cell: (td, r) => px.pill(td, r.risk) }, { f: 'probable_cause' }], { key: 'id', limit: 300, open: (r) => r.id }));
+  { f: 'risk', cell: (td, r) => px.pill(td, r.risk) }, { f: 'probable_cause' }], { key: 'id', open: (r) => r.id }));
 
 // Module 2
 dash.draw('c-repeats', (el) => {
@@ -271,24 +262,6 @@ dash.draw('c-prof', (el) => {
 dash.draw('t-prof', (tb) => px.table(tb, 'profbooks', [{ f: 'book' }, { f: 'present' }, { f: 'title', blank: '' }, { f: 'cost', fmt: px.f1, cls: 'n', blank: '' }, { f: 'exp', fmt: px.f1, cls: 'n', blank: '' },
   { f: 'alloc', fmt: px.f1, cls: 'n', blank: '' }, { f: 'spend', fmt: px.f1, cls: 'n', blank: '' }, { f: 'util', fmt: px.pct, cls: 'n', blank: '' }, { f: 'page', cls: 'n', blank: '' }], { key: 'book', empty: '' }));
 dash.draw('t-profdups', (tb) => px.table(tb, 'profdups', [{ f: 'other' }, { f: 'other_title' }, { f: 'class' }, { f: 'confidence', fmt: px.f1, cls: 'n' }], { key: 'key', open: (r) => r.other, empty: 'No similar schemes found.' }));
-
-// Search suggestions under the search box
-dash.draw('f-suggest', (el) => {
-  el.replaceChildren(); const rows = px.ok('qhits'); if (!rows || !rows.length) { if ((dash.params().q || '').trim() && rows) { const p = document.createElement('p'); p.className = 'px-sg-none'; p.textContent = 'No scheme matches this search under the current filters.'; el.appendChild(p); } return; }
-  const head = document.createElement('div'); head.className = 'px-sg-head';
-  const n = document.createElement('span'); n.textContent = `${px.f0(rows[0].total)} matching schemes`;
-  const all = document.createElement('button'); all.type = 'button'; all.className = 'px-sg-all'; all.textContent = 'See all in the register →';
-  all.addEventListener('click', () => { dash.setParams({ preset: 'all' }); px.show('problems'); });
-  head.append(n, all); el.appendChild(head);
-  rows.forEach((r) => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'px-sg';
-    const t = document.createElement('span'); t.className = 'px-sg-t'; t.textContent = r.title;
-    const m = document.createElement('span'); m.className = 'px-sg-m'; m.textContent = `${r.id} · ${r.district || '—'} · ${r.dept || '—'}`;
-    const pill = document.createElement('span'); px.pill(pill, r.risk);
-    const left = document.createElement('span'); left.className = 'px-sg-l'; left.append(t, m);
-    b.append(left, pill); b.addEventListener('click', () => px.open(r.id)); el.appendChild(b);
-  });
-});
 
 // Root causes, for decisions: priority matrix (how many x how late x how much money)
 dash.draw('c-cause-matrix', (el) => {

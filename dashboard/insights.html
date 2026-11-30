@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Insights · PSDP Pulse</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#070a16',
+              900: '#0d1326',
+              850: '#121a35',
+              800: '#172242',
+              750: '#1d2a52',
+              700: '#263666',
+              600: '#384d87',
+            },
+            accent: {
+              orange: '#f97316',
+              amber: '#f59e0b',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+<style data-purpose="scrollbar-and-base">
+    body {
+      background-color: #070a16;
+      color: #e2e8f0;
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070a16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1d2a52;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2b3d75;
+    }
+    .glass-panel {
+      background: rgba(13, 19, 38, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .hero-briefing {
+      background: radial-gradient(130% 120% at 85% 15%, rgba(249, 115, 22, 0.14) 0%, rgba(30, 42, 82, 0.35) 50%, rgba(10, 14, 30, 0.95) 100%),
+                  linear-gradient(180deg, #111831 0%, #0c1224 100%);
+    }
+  </style>
+<script data-purpose="theme-init">
+  // Apply the saved theme before the page paints (dark is the default)
+  (function () { var t = 'dark'; try { t = localStorage.getItem('psdp-theme') || 'dark'; } catch (e) {}
+    document.documentElement.classList.toggle('dark', t !== 'light'); document.documentElement.classList.toggle('light', t === 'light'); })();
+</script>
+<style data-purpose="light-theme">
+    /* Light theme, matching the dashboard's: white panels, soft grey page, slate text, orange accent */
+    html.light { color-scheme: light; }
+    html.light body { background-color: #F7F9FC !important; color: #1E293B; }
+    html.light ::-webkit-scrollbar-track { background: #F7F9FC; }
+    html.light ::-webkit-scrollbar-thumb { background: #CBD5E1; }
+    html.light ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    html.light .glass-panel { background: #FFFFFF; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 1px 2px rgb(15 23 42 / .04), 0 6px 20px rgb(15 23 42 / .06); }
+    html.light .hero-briefing { background: radial-gradient(130% 120% at 85% 15%, rgba(234, 106, 42, .10) 0%, rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #FFFFFF 0%, #FFF8F2 100%); }
+    /* surfaces */
+    html.light [class~="bg-navy-900"], html.light [class~="bg-navy-900/80"], html.light [class~="bg-navy-900/90"], html.light [class~="bg-navy-950/90"] { background-color: #FFFFFF; }
+    html.light [class~="bg-navy-950/40"], html.light [class~="bg-navy-950/60"], html.light [class~="bg-navy-950/70"] { background-color: #F8FAFC; }
+    html.light [class~="bg-navy-950"] { background-color: #E9EEF5; }
+    html.light [class~="bg-navy-850"] { background-color: #F1F5F9; }
+    html.light [class~="bg-navy-800"] { background-color: #E9EEF5; }
+    html.light [class~="hover:bg-navy-800"]:hover { background-color: #EEF2F7; }
+    html.light [class~="from-navy-900"] { background-image: linear-gradient(180deg, #FFFFFF 0%, #FFF7ED 100%); }
+    html.light [class~="bg-slate-600"] { background-color: #94A3B8; }
+    html.light [class~="bg-blue-600/30"] { background-color: rgb(59 111 224 / .12); }
+    /* lines */
+    html.light [class*="border-navy-7"], html.light [class*="border-navy-8"] { border-color: #E6EAF1; }
+    html.light [class~="border-navy-700"] { border-color: #D9DFE9; }
+    html.light [class~="hover:border-navy-600"]:hover { border-color: #CBD5E1; }
+    /* text */
+    html.light [class~="text-white"]:not([class*="from-orange"]) { color: #0F172A; }
+    html.light [class~="text-slate-200"] { color: #1E293B; }
+    html.light [class~="text-slate-300"] { color: #334155; }
+    html.light [class~="text-slate-400"] { color: #64748B; }
+    html.light [class~="hover:text-white"]:hover { color: #0F172A; }
+    html.light [class~="text-amber-200"], html.light [class~="text-amber-300"], html.light [class~="text-amber-400"], html.light [class~="hover:text-amber-200"]:hover, html.light [class~="hover:text-amber-300"]:hover { color: #B45309; }
+    html.light [class~="text-orange-300"], html.light [class~="text-orange-400"], html.light [class~="hover:text-orange-300"]:hover { color: #C2410C; }
+    html.light [class~="text-sky-300"], html.light [class~="text-sky-400"] { color: #0369A1; }
+    html.light [class~="text-rose-300"], html.light [class~="text-rose-400"] { color: #BE123C; }
+    html.light [class~="text-purple-300"], html.light [class~="text-purple-400"] { color: #7E22CE; }
+    html.light [class~="text-indigo-300"] { color: #4338CA; }
+    html.light [class~="text-emerald-400"] { color: #047857; }
+    html.light [class~="text-blue-200"], html.light [class~="text-blue-400"] { color: #1D4ED8; }
+    html.light [class~="text-yellow-300"] { color: #A16207; }
+    html.light .group:hover [class*="group-hover:text-"] { color: #C2410C; }
+    html.light input::placeholder { color: #94A3B8; }
+  </style>
+<link rel="stylesheet" href="src/tabs.css">
+<style data-purpose="page-tokens">
+    /* Colours for the table grids and charts, matching the page theme */
+    :root { --color-bg:#070A16; --color-panel:#0D1326; --color-fg:#E2E8F0; --color-fg-muted:#94A3B8; --color-border-line:#1D2A52;
+      --px-accent:#F97316; --cds-font-size-caption:12px; --cds-font-weight-medium:500;
+      --pp-up:#F97316; --pp-down:#22C55E; --pp-total:#38BDF8; --pp-gob:#38BDF8; --pp-fpa:#64748B; --pp-new:#F59E0B; --pp-ong:#3B82F6; --pp-tf:#F59E0B; }
+    html.light { --color-bg:#F7F9FC; --color-panel:#FFFFFF; --color-fg:#0F172A; --color-fg-muted:#64748B; --color-border-line:#E6EAF1; --px-accent:#EA6A2A;
+      --pp-up:#EA580C; --pp-down:#16A34A; --pp-total:#0284C7; --pp-gob:#0284C7; --pp-fpa:#94A3B8; --pp-new:#D97706; --pp-ong:#2563EB; --pp-tf:#D97706; }
+    .pp-val { font-size:11px; font-weight:700; fill:var(--color-fg); }
+    .pp-lab { font-size:11px; font-weight:600; fill:var(--color-fg-muted); }
+    .pp-note { font-size:10px; fill:var(--color-fg-muted); }
+    .pp-link { stroke:var(--color-fg-muted); stroke-dasharray:3 3; stroke-width:1; opacity:.6; }
+    .pp-bar { transition:opacity .15s; } .pp-bar:hover { opacity:.8; }
+    .pp-tip { position:absolute; z-index:20; pointer-events:none; opacity:0; transition:opacity .12s; max-width:220px; padding:7px 10px; border-radius:10px;
+      background:var(--color-panel); border:1px solid var(--color-border-line); color:var(--color-fg); font-size:12px; line-height:1.4; box-shadow:0 10px 24px -10px rgb(0 0 0 / .5); }
+    .pp-card { cursor:pointer; text-align:left; }
+    .pp-card[aria-pressed="true"] { outline:2px solid var(--px-accent); outline-offset:2px; }
+    .pp-seg button[aria-pressed="true"] { background:linear-gradient(90deg, rgb(249 115 22 / .22), rgb(245 158 11 / .12)); border-color:rgb(249 115 22 / .45); color:#FDE68A; font-weight:600; }
+    html.light .pp-seg button[aria-pressed="true"] { color:#B45309; }
+    .pp-tab[aria-selected="true"] { background:rgb(249 115 22 / .16); border-color:rgb(249 115 22 / .45); color:#FDE68A; font-weight:600; }
+    html.light .pp-tab[aria-selected="true"] { color:#B45309; }
+    .pp-bar-cell { display:flex; align-items:center; gap:6px; justify-content:flex-end; }
+    .pp-bar-cell i { display:inline-block; width:46px; height:6px; border-radius:4px; background:var(--color-border-line); overflow:hidden; }
+    .pp-bar-cell i b { display:block; height:100%; border-radius:4px; }
+    .pp-pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:11px; font-weight:600; }
+    .pp-r-Red { background:rgb(239 68 68 / .16); color:#FCA5A5; border:1px solid rgb(239 68 68 / .4); }
+    .pp-r-Orange { background:rgb(249 115 22 / .16); color:#FDBA74; border:1px solid rgb(249 115 22 / .4); }
+    .pp-r-Yellow { background:rgb(234 179 8 / .16); color:#FDE047; border:1px solid rgb(234 179 8 / .4); }
+    .pp-r-Green { background:rgb(34 197 94 / .16); color:#86EFAC; border:1px solid rgb(34 197 94 / .4); }
+    .pp-r-Grey { background:rgb(148 163 184 / .16); color:#CBD5E1; border:1px solid rgb(148 163 184 / .4); }
+    html.light .pp-r-Red { color:#B91C1C; } html.light .pp-r-Orange { color:#C2410C; } html.light .pp-r-Yellow { color:#A16207; }
+    html.light .pp-r-Green { color:#15803D; } html.light .pp-r-Grey { color:#475569; }
+    select.pp-f { appearance:auto; }
+  </style>
+</head>
+<body class="min-h-screen flex bg-navy-950 text-slate-200 antialiased selection:bg-orange-500/30 selection:text-orange-200">
+<!-- BEGIN: LeftSidebar -->
+<aside class="w-64 shrink-0 bg-navy-900 border-r border-navy-750/70 flex flex-col justify-between sticky top-0 h-screen overflow-y-auto z-40" data-purpose="persistent-navigation" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="p-5 flex items-center justify-between border-b border-navy-750/60">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-amber-700 flex items-center justify-center text-navy-950 font-black text-lg shadow-lg shadow-orange-500/25 ring-1 ring-white/20">
+          P
+        </div>
+<div>
+<div class="font-bold text-white text-base leading-tight tracking-tight flex items-center gap-1.5">
+            PSDP Pulse
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+</div>
+<div class="text-[11px] text-slate-400 leading-tight mt-0.5">Balochistan · Dev Intelligence</div>
+</div>
+</div>
+<button class="text-slate-400 hover:text-amber-300 p-1.5 rounded-lg hover:bg-navy-800 transition" title="Open external portal">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- Navigation Groups -->
+<nav class="p-3 space-y-6">
+<!-- MAIN Group -->
+<div>
+<div class="px-3 mb-2 text-[10px] font-bold tracking-wider text-slate-400 uppercase">Main</div>
+<ul class="space-y-1">
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="overview" href="summary.html">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Overview
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="projects" href="projects.html">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 6h16M4 10h16M4 14h10M4 18h7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              All projects
+            </a>
+</li>
+<li>
+<a class="nav-link active flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-orange-500/20 to-amber-500/10 text-amber-200 border border-orange-500/40 shadow-sm shadow-orange-500/10" aria-current="page" data-nav="insights" href="insights.html">
+<svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Insights
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="command-center" href="app.html#dcc">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<circle cx="12" cy="12" r="3"></circle>
+</svg>
+              Command Center
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="provinces" href="app.html#compare">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Balochistan vs provinces
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="problematic" href="app.html#problems">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Problematic schemes
+            </a>
+</li>
+</ul>
+</div>
+<!-- PORTFOLIO ANALYSIS Group -->
+<div>
+<div class="px-3 mb-2 text-[10px] font-bold tracking-wider text-slate-400 uppercase">Portfolio Analysis</div>
+<ul class="space-y-1">
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="repeats" href="app.html#repeats">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Repeats &amp; duplicates
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="age" href="app.html#completion">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Age &amp; completion
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="legacy" href="app.html#legacy">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Legacy schemes
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="continuous" href="app.html#funding">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Continuous funding
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="root-causes" href="app.html#causes">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Root causes
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="districts" href="app.html#places">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Districts &amp; departments
+            </a>
+</li>
+</ul>
+</div>
+<!-- DECISIONS Group -->
+<div>
+<div class="px-3 mb-2 text-[10px] font-bold tracking-wider text-slate-400 uppercase">Decisions</div>
+<ul class="space-y-1">
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="recovery" href="app.html#recovery">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Recovery &amp; simulator
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="profile" href="app.html#profile">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Scheme profile
+            </a>
+</li>
+</ul>
+</div>
+</nav>
+</div>
+<div class="p-4 border-t border-navy-750/60 bg-navy-950/40 text-[11px] text-slate-400 flex items-center justify-between">
+<span>Year 2026-27</span>
+<span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">2026-27</span>
+</div>
+</aside>
+<!-- END: LeftSidebar -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- BEGIN: TopHeaderBar -->
+<header class="sticky top-0 z-30 bg-navy-950/90 backdrop-blur-xl border-b border-navy-750/70 px-6 py-3.5 flex flex-wrap items-center justify-between gap-4" data-purpose="top-header">
+<div>
+<h1 class="text-lg font-bold text-white tracking-tight flex items-center gap-2">Insights
+<span class="text-[11px] font-normal text-slate-400 px-2 py-0.5 rounded-full bg-navy-850 border border-navy-750" id="page-badge">PSDP 2024-25 → 2026-27</span>
+</h1>
+<p class="text-xs text-slate-400">Allocation and scheme trends, and why the throw-forward keeps rising</p>
+</div>
+<div class="flex items-center gap-2.5 flex-wrap">
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-900 border border-navy-750 text-xs font-medium text-slate-200 hover:bg-navy-800 transition" href="summary.html">Overview</a>
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-900 border border-navy-750 text-xs font-medium text-slate-200 hover:bg-navy-800 transition" href="app.html#dcc">Command Center</a>
+<button class="p-2 rounded-xl bg-navy-900 border border-navy-750 text-slate-300 hover:text-white hover:border-navy-600 transition" id="theme-toggle" title="Switch light or dark theme" aria-label="Switch light or dark theme" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+</div>
+</header>
+<!-- END: TopHeaderBar -->
+<main class="p-6 space-y-6 max-w-[1600px] w-full mx-auto">
+<!-- Filters -->
+<section class="bg-navy-900/80 border border-navy-750/70 rounded-2xl p-4 md:p-5 space-y-3" data-purpose="filters">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<p class="text-xs text-slate-400">Three PSDP books compared: <b class="text-white">2024-25 → 2025-26 → 2026-27</b>. Filters narrow every figure on this page to the chosen schemes.</p>
+<button type="button" class="px-3 py-1.5 rounded-xl bg-navy-850 hover:bg-navy-800 border border-navy-700 text-xs text-slate-300 hover:text-white transition" id="reset">Reset filters</button>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
+<label class="block"><span class="block text-[10px] uppercase font-semibold text-slate-400 mb-1">Year</span><select class="pp-f bg-navy-950 border border-navy-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:border-orange-500 focus:outline-none w-full" data-f="year" aria-label="Year (PSDP book)"><option value="">All years</option><option value="2425">2024-25</option><option value="2526">2025-26</option><option value="2627">2026-27</option></select></label>
+<label class="block"><span class="block text-[10px] uppercase font-semibold text-slate-400 mb-1">Division</span><select class="pp-f bg-navy-950 border border-navy-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:border-orange-500 focus:outline-none w-full" data-f="division"></select></label>
+<label class="block"><span class="block text-[10px] uppercase font-semibold text-slate-400 mb-1">District</span><select class="pp-f bg-navy-950 border border-navy-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:border-orange-500 focus:outline-none w-full" data-f="district"></select></label>
+<label class="block"><span class="block text-[10px] uppercase font-semibold text-slate-400 mb-1">Department</span><select class="pp-f bg-navy-950 border border-navy-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:border-orange-500 focus:outline-none w-full" data-f="dept"></select></label>
+<label class="block"><span class="block text-[10px] uppercase font-semibold text-slate-400 mb-1">Sector</span><select class="pp-f bg-navy-950 border border-navy-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:border-orange-500 focus:outline-none w-full" data-f="sector"></select></label>
+</div>
+<p class="text-[11px] text-slate-400" id="filter-note"></p>
+</section>
+
+<!-- Headline -->
+<section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4" data-purpose="headline">
+<article class="glass-panel border border-navy-750/80 rounded-2xl p-5 flex flex-col justify-between">
+<div><div class="flex items-center justify-between text-xs mb-2"><span class="font-bold text-sky-400 uppercase tracking-wider text-[11px]">Allocation 2026-27</span><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border border-navy-700" data-k="alloc-chg">—</span></div>
+<div class="flex items-baseline gap-2"><span class="text-3xl font-extrabold text-white" data-k="alloc">—</span><span class="text-base font-semibold text-slate-400" data-k="alloc-u"></span></div>
+<p class="text-xs text-slate-400 mt-1" data-k="alloc-s"></p></div>
+<div class="pt-3 mt-3 border-t border-navy-750/70 text-xs text-slate-400" data-k="alloc-t"></div>
+</article>
+
+<article class="glass-panel border border-navy-750/80 rounded-2xl p-5 flex flex-col justify-between">
+<div><div class="flex items-center justify-between text-xs mb-2"><span class="font-bold text-purple-400 uppercase tracking-wider text-[11px]">Schemes in PSDP 2026-27</span><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border border-navy-700" data-k="n-chg">—</span></div>
+<div class="flex items-baseline gap-2"><span class="text-3xl font-extrabold text-white" data-k="n">—</span><span class="text-base font-semibold text-slate-400" data-k="n-u"></span></div>
+<p class="text-xs text-slate-400 mt-1" data-k="n-s"></p></div>
+<div class="pt-3 mt-3 border-t border-navy-750/70 text-xs text-slate-400" data-k="n-t"></div>
+</article>
+
+<article class="glass-panel border border-navy-750/80 rounded-2xl p-5 flex flex-col justify-between">
+<div><div class="flex items-center justify-between text-xs mb-2"><span class="font-bold text-amber-400 uppercase tracking-wider text-[11px]">Throw-forward after 2026-27</span><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border border-navy-700" data-k="tf-chg">—</span></div>
+<div class="flex items-baseline gap-2"><span class="text-3xl font-extrabold text-white" data-k="tf">—</span><span class="text-base font-semibold text-slate-400" data-k="tf-u"></span></div>
+<p class="text-xs text-slate-400 mt-1" data-k="tf-s"></p></div>
+<div class="pt-3 mt-3 border-t border-navy-750/70 text-xs text-slate-400" data-k="tf-t"></div>
+</article>
+
+<article class="glass-panel border border-navy-750/80 rounded-2xl p-5 flex flex-col justify-between">
+<div><div class="flex items-center justify-between text-xs mb-2"><span class="font-bold text-rose-400 uppercase tracking-wider text-[11px]">Years of throw-forward</span><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border border-navy-700" data-k="yrs-chg">—</span></div>
+<div class="flex items-baseline gap-2"><span class="text-3xl font-extrabold text-white" data-k="yrs">—</span><span class="text-base font-semibold text-slate-400" data-k="yrs-u"></span></div>
+<p class="text-xs text-slate-400 mt-1" data-k="yrs-s"></p></div>
+<div class="pt-3 mt-3 border-t border-navy-750/70 text-xs text-slate-400" data-k="yrs-t"></div>
+</article>
+
+</section>
+
+<!-- Allocation and schemes -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6" data-purpose="trends">
+<div class="bg-navy-900/90 border border-navy-750/80 rounded-2xl p-6 space-y-3">
+<div><h3 class="text-base font-bold text-white">Allocation trend</h3><p class="text-xs text-slate-400 mt-1">PKR Bn allocated in each book, split into new and ongoing schemes.</p></div>
+<div class="flex gap-5 text-xs text-slate-400"><span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded-sm inline-block" style="background:var(--pp-ong)"></i>Ongoing schemes</span><span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded-sm inline-block" style="background:var(--pp-new)"></i>New schemes</span></div>
+<div id="c-alloc"></div>
+<p class="text-[11px] text-slate-400" id="alloc-text"></p>
+</div>
+<div class="bg-navy-900/90 border border-navy-750/80 rounded-2xl p-6 space-y-3">
+<div><h3 class="text-base font-bold text-white">Number of schemes</h3><p class="text-xs text-slate-400 mt-1">Schemes in each book, new and ongoing; below each bar, how many left before the next book.</p></div>
+<div class="flex gap-5 text-xs text-slate-400"><span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded-sm inline-block" style="background:var(--pp-ong)"></i>Ongoing</span><span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded-sm inline-block" style="background:var(--pp-new)"></i>New</span></div>
+<div id="c-n"></div>
+<p class="text-[11px] text-slate-400" id="n-text"></p>
+</div>
+</section>
+
+<!-- Throw-forward -->
+<section class="bg-navy-900/90 border border-navy-750/80 rounded-2xl p-6 space-y-5" data-purpose="throw-forward">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b border-navy-750/70 pb-3">
+<div><h3 class="text-base font-bold text-white">Why is the throw-forward increasing?</h3>
+<p class="text-xs text-slate-400 mt-1">Throw-forward = approved cost − expenditure − allocation (the book’s Thr: Fwd column): money still needed after the year. The bridge follows every scheme from one book to the next.</p></div>
+<div class="pp-seg flex gap-1.5 p-1 bg-navy-950 rounded-xl border border-navy-750 text-xs" role="group" aria-label="Which change" id="step-seg">
+<button type="button" class="px-3 py-1 rounded-lg border border-transparent text-slate-300" data-step="0" aria-pressed="false">2024-25 → 2025-26</button>
+<button type="button" class="px-3 py-1 rounded-lg border border-transparent text-slate-300" data-step="1" aria-pressed="true">2025-26 → 2026-27</button>
+</div>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+<div class="xl:col-span-4 space-y-2"><h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Throw-forward by book (PKR Bn)</h4><div id="c-tf"></div></div>
+<div class="xl:col-span-8 space-y-2"><h4 class="text-xs font-bold uppercase tracking-wider text-slate-400" id="wf-title">Bridge (PKR Bn)</h4>
+<div class="flex flex-wrap gap-4 text-xs text-slate-400"><span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded-sm inline-block" style="background:var(--pp-up)"></i>Adds to throw-forward</span><span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded-sm inline-block" style="background:var(--pp-down)"></i>Reduces it</span><span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded-sm inline-block" style="background:var(--pp-total)"></i>Total</span></div>
+<div id="c-wf"></div></div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<div class="space-y-2"><h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">The reasons, largest first</h4><ol class="space-y-2" id="reasons"></ol></div>
+<div class="space-y-2"><h4 class="text-xs font-bold uppercase tracking-wider text-slate-400" id="dept-title">Departments adding most</h4><div class="space-y-1.5" id="depts"></div></div>
+</div>
+</section>
+
+<!-- Factors -->
+<section class="bg-navy-900/90 border border-navy-750/80 rounded-2xl p-6 space-y-4" data-purpose="factors">
+<div class="border-b border-navy-750/70 pb-3"><h3 class="text-base font-bold text-white">What is driving it in 2026-27</h3><p class="text-xs text-slate-400 mt-0.5">Press a card to see the schemes on the All projects page.</p></div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5" id="factors"></div>
+</section>
+
+<footer class="pt-4 pb-10 text-xs text-slate-400 border-t border-navy-750/60">
+<p class="font-medium text-slate-300">Sources: PSDP Balochistan 2024-25, 2025-26 and 2026-27 (Original), P&amp;D Department, Government of Balochistan: Grand Totals, departmentwise abstracts, Annex-I lists and every scheme row (PKR million).</p>
+<p class="text-[11px] mt-0.5">Schemes are matched across books by Project ID. Book totals on this page equal the printed Grand Totals; the bridge adds up exactly to each book’s throw-forward.</p>
+</footer>
+
+</main>
+</div>
+<script src="data/bundle.js"></script>
+<script src="src/tabulator.min.js"></script>
+<script src="src/tabs.js"></script>
+<script src="src/pages.js"></script>
+<script data-purpose="insights">
+(() => {
+  if (!PP.ok) return;
+  const $ = (s) => document.querySelector(s), $$ = (s) => Array.from(document.querySelectorAll(s));
+  const K = (k) => document.querySelector(`[data-k="${k}"]`);
+  const st = { f: {}, step: 1 };
+  const filters = $$('select[data-f]');
+  const n = (x) => Number(x) || 0, bn = (m) => m / 1000;
+  const pass = (r, skip) => filters.every((s) => { const k = s.dataset.f, x = st.f[k]; return !x || k === skip || (k === 'year' ? r['in_' + x] === 1 : String(r[k] || '') === x); });
+  const B = PP.BOOKS;
+  const tfOf = (r, b) => n(r['cost_' + b]) - n(r['exp_' + b]) - n(r['alloc_' + b]);
+
+  // One book: totals over the chosen schemes (new = Project ID of the book's year)
+  const stats = (R, Bk) => {
+    const s = R.filter((r) => r['in_' + Bk.b] === 1); const nw = s.filter((r) => r.id_year === Bk.y);
+    return { n: s.length, nNew: nw.length, alloc: PP.sum(s, 'alloc_' + Bk.b), allocNew: PP.sum(nw, 'alloc_' + Bk.b), tf: PP.sum(s, (r) => tfOf(r, Bk.b)),
+      cost: PP.sum(s, 'cost_' + Bk.b), exp: PP.sum(s, 'exp_' + Bk.b) };
+  };
+  // From book A to book C: every scheme is in exactly one group, so the parts add up to the change
+  const bridge = (R, A, C) => {
+    const a = A.b, c = C.b;
+    const inA = R.filter((r) => r['in_' + a] === 1), inC = R.filter((r) => r['in_' + c] === 1);
+    const ex = inA.filter((r) => r['in_' + c] !== 1), co = inA.filter((r) => r['in_' + c] === 1), en = inC.filter((r) => r['in_' + a] !== 1);
+    const exFull = ex.filter((r) => tfOf(r, a) <= 0.01), exOpen = ex.filter((r) => tfOf(r, a) > 0.01);
+    const enNew = en.filter((r) => r.id_year === C.y), enOld = en.filter((r) => r.id_year !== C.y);
+    const dcost = (r) => n(r['cost_' + c]) - n(r['cost_' + a]), spend = (r) => n(r['exp_' + c]) - n(r['exp_' + a]);
+    const zero = co.filter((r) => PP.view(r, C).stalled); // same stalled rule as the All projects page
+    return {
+      start: PP.sum(inA, (r) => tfOf(r, a)), end: PP.sum(inC, (r) => tfOf(r, c)),
+      newTF: PP.sum(enNew, (r) => tfOf(r, c)), newN: enNew.length, newCost: PP.sum(enNew, 'cost_' + c), newAlloc: PP.sum(enNew, 'alloc_' + c),
+      oldTF: PP.sum(enOld, (r) => tfOf(r, c)), oldN: enOld.length,
+      unspent: PP.sum(co, (r) => n(r['alloc_' + a]) - spend(r)), allocA: PP.sum(co, 'alloc_' + a), spent: PP.sum(co, spend), zeroN: zero.length, zeroAlloc: PP.sum(zero, 'alloc_' + a),
+      revise: PP.sum(co, dcost), upN: co.filter((r) => dcost(r) > 0.01).length, up: PP.sum(co, (r) => Math.max(0, dcost(r))), down: PP.sum(co, (r) => Math.min(0, dcost(r))),
+      allocC: PP.sum(co, 'alloc_' + c), coN: co.length,
+      exitTF: PP.sum(ex, (r) => tfOf(r, a)), exN: ex.length, exFullN: exFull.length, exOpenN: exOpen.length,
+      byDept: (() => { const m = {}; inA.forEach((r) => { m[r.dept] = (m[r.dept] || 0) - tfOf(r, a); }); inC.forEach((r) => { m[r.dept] = (m[r.dept] || 0) + tfOf(r, c); }); return m; })()
+    };
+  };
+
+  const pct = (a, b) => (b ? Math.round((a / b - 1) * 1000) / 10 : 0);
+  const chip = (el, v, upBad) => { el.textContent = (v > 0 ? '▲ ' : v < 0 ? '▼ ' : '') + Math.abs(v) + '% vs 2025-26'; el.style.color = v === 0 ? '' : (v > 0) === upBad ? 'var(--pp-up)' : 'var(--pp-down)'; };
+
+  const draw = () => {
+    const all = PP.rows;
+    filters.forEach((s) => { const k = s.dataset.f; if (k === 'year') { s.value = st.f.year || ''; return; } const first = { division: 'All divisions', district: 'All districts', dept: 'All departments', sector: 'All sectors' }[k];
+      PP.fill(s, all.filter((r) => pass(r, k) && (r.in_2425 || r.in_2526 || r.in_2627)).map((r) => r[k]), first); s.value = st.f[k] || ''; });
+    const R = all.filter((r) => pass(r));
+    const S = B.map((bk) => stats(R, bk));
+    const filtered = Object.values(st.f).some(Boolean);
+    const P = B.map((bk) => PP.printed(bk.label));
+    const yl = st.f.year ? PP.book(st.f.year).label : '';
+    $('#filter-note').textContent = (yl ? `Year ${yl}: only schemes printed in the ${yl} book, followed across all three books. ` : '') + (filtered ? 'Filtered: figures are sums of the matching scheme rows. The printed GoB / FPA split exists only for the whole book, so it is not shown.'
+      : 'All schemes: every book total equals its printed Grand Total.');
+
+    // headline
+    const [s0, s1, s2] = S;
+    K('alloc').textContent = 'PKR ' + PP.f1(bn(s2.alloc)); K('alloc-u').textContent = 'Bn'; chip(K('alloc-chg'), pct(s2.alloc, s1.alloc), false);
+    K('alloc-s').textContent = `2025-26: ${PP.f1(bn(s1.alloc))} · 2024-25: ${PP.f1(bn(s0.alloc))}`;
+    K('alloc-t').textContent = !filtered && P[2] ? `GoB ${PP.f1(P[2].alloc_gob_bn)} · FPA ${PP.f1(P[2].alloc_fpa_bn)} (printed)` : `${PP.f1(bn(s2.allocNew))} Bn to new schemes (${Math.round(s2.allocNew / (s2.alloc || 1) * 100)}%)`;
+    K('n').textContent = PP.f0(s2.n); K('n-u').textContent = ''; chip(K('n-chg'), pct(s2.n, s1.n), true);
+    K('n-s').textContent = `2025-26: ${PP.f0(s1.n)} · 2024-25: ${PP.f0(s0.n)}`; K('n-t').textContent = `${PP.f0(s2.nNew)} new · ${PP.f0(s2.n - s2.nNew)} ongoing`;
+    K('tf').textContent = 'PKR ' + PP.f1(bn(s2.tf)); K('tf-u').textContent = 'Bn'; chip(K('tf-chg'), pct(s2.tf, s1.tf), true);
+    K('tf-s').textContent = `2025-26: ${PP.f1(bn(s1.tf))} · 2024-25: ${PP.f1(bn(s0.tf))}`; K('tf-t').textContent = `Up ${pct(s2.tf, s0.tf)}% in two books`;
+    const y = (s) => (s.alloc ? s.tf / s.alloc : 0);
+    K('yrs').textContent = PP.f1(y(s2)); K('yrs-u').textContent = 'years'; chip(K('yrs-chg'), pct(y(s2), y(s1)), true);
+    K('yrs-s').textContent = `2025-26: ${PP.f1(y(s1))} · 2024-25: ${PP.f1(y(s0))}`; K('yrs-t').textContent = 'Throw-forward ÷ that year’s allocation: years of funding already committed';
+
+    // allocation and scheme trends
+    const L = B.map((bk) => bk.label);
+    PP.columns($('#c-alloc'), S.map((s, i) => ({ label: L[i], note: `${Math.round(s.allocNew / (s.alloc || 1) * 100)}% new`, segs: [{ name: 'Ongoing schemes', v: bn(s.alloc - s.allocNew), color: 'var(--pp-ong)' }, { name: 'New schemes', v: bn(s.allocNew), color: 'var(--pp-new)' }] })), { fmt: (v) => PP.f1(v), aria: 'Allocation by book' });
+    $('#alloc-text').textContent = !filtered ? `Printed GoB / FPA: ${P.map((p, i) => `${L[i]} ${PP.f1(p.alloc_gob_bn)} / ${PP.f1(p.alloc_fpa_bn)}`).join(' · ')} (PKR Bn).` : '';
+    const br = [bridge(R, B[0], B[1]), bridge(R, B[1], B[2])];
+    PP.columns($('#c-n'), S.map((s, i) => ({ label: L[i], note: i < 2 ? `${PP.f0(br[i].exN)} left` : '', segs: [{ name: 'Ongoing', v: s.n - s.nNew, color: 'var(--pp-ong)' }, { name: 'New', v: s.nNew, color: 'var(--pp-new)' }] })), { fmt: (v) => PP.f0(v), aria: 'Schemes by book' });
+    $('#n-text').textContent = !filtered ? `Annex-I “schemes to be reassessed for socio-economic viability” (no allocation): 2024-25 ${P[0].annex_n}, 2025-26 ${P[1].annex_n}, 2026-27 0 (no such list printed).` : '';
+
+    // throw-forward
+    PP.columns($('#c-tf'), S.map((s, i) => ({ label: L[i], note: `${PP.f1(y(s))} yrs`, segs: [{ name: 'Throw-forward', v: bn(s.tf), color: 'var(--pp-tf)' }] })), { fmt: (v) => PP.f1(v), aria: 'Throw-forward by book', h: 260 });
+    const b = br[st.step], A = B[st.step], C = B[st.step + 1];
+    $$('#step-seg button').forEach((x) => x.setAttribute('aria-pressed', String(Number(x.dataset.step) === st.step)));
+    $('#wf-title').textContent = `Bridge ${A.label} → ${C.label}: PKR ${PP.f1(bn(b.start))} Bn → ${PP.f1(bn(b.end))} Bn (${b.end >= b.start ? '+' : '−'}${PP.f1(Math.abs(bn(b.end - b.start)))})`;
+    const steps = [
+      { label: `TF after ${A.label}`, v: bn(b.start), kind: 'start', tip: `Throw-forward printed in the ${A.label} book` },
+      { label: 'New schemes added', v: bn(b.newTF), kind: 'up', tip: `${PP.f0(b.newN)} new schemes: cost ${PP.f1(bn(b.newCost))} Bn, allocated ${PP.f1(bn(b.newAlloc))} Bn` },
+      { label: 'Older schemes re-entered', v: bn(b.oldTF), kind: 'up', tip: `${PP.f0(b.oldN)} schemes with older IDs that were not in the ${A.label} book` },
+      { label: 'Allocation not spent', v: bn(b.unspent), kind: b.unspent >= 0 ? 'up' : 'down', tip: `Continuing schemes: ${PP.f1(bn(b.allocA))} Bn allocated in ${A.label}, ${PP.f1(bn(b.spent))} Bn spent` },
+      { label: 'Cost revisions', v: bn(b.revise), kind: b.revise >= 0 ? 'up' : 'down', tip: `${PP.f0(b.upN)} schemes revised up (+${PP.f1(bn(b.up))}), others down (${PP.f1(bn(b.down))})` },
+      { label: `Allocation ${C.label}`, v: -bn(b.allocC), kind: 'down', tip: `Allocated to the ${PP.f0(b.coN)} continuing schemes in ${C.label}` },
+      { label: 'Schemes that left', v: -bn(b.exitTF), kind: 'down', tip: `${PP.f0(b.exN)} schemes left: ${PP.f0(b.exFullN)} fully funded, ${PP.f0(b.exOpenN)} still had throw-forward` },
+      { label: `TF after ${C.label}`, v: bn(b.end), kind: 'end', tip: `Throw-forward printed in the ${C.label} book` }
+    ].filter((s) => s.kind === 'start' || s.kind === 'end' || Math.abs(s.v) >= 0.05);
+    PP.waterfall($('#c-wf'), steps, { aria: 'Throw-forward bridge' });
+
+    // reasons in words, largest first
+    const R2 = [
+      { v: b.newTF, t: `<b>${PP.f0(b.newN)} new schemes</b> entered with a total cost of PKR ${PP.f1(bn(b.newCost))} Bn but only ${PP.f1(bn(b.newAlloc))} Bn allocated, adding <b>PKR ${PP.f1(bn(b.newTF))} Bn</b> of future need.`, go: 'projects.html#' + C.label + '&all' },
+      { v: b.oldTF, t: `<b>${PP.f0(b.oldN)} older schemes came back</b> into the book (IDs from earlier years that were not in ${A.label}), adding <b>PKR ${PP.f1(bn(b.oldTF))} Bn</b>.` },
+      { v: b.unspent, t: `<b>Allocation was not fully spent</b>: continuing schemes got PKR ${PP.f1(bn(b.allocA))} Bn in ${A.label} but spent ${PP.f1(bn(b.spent))} Bn; the unspent <b>PKR ${PP.f1(bn(b.unspent))} Bn</b> is still owed. ${PP.f0(b.zeroN)} ongoing schemes recorded no spending that year (stalled).`, go: 'projects.html#' + C.label + '&stalled' },
+      { v: b.revise, t: `<b>Cost revisions</b>: ${PP.f0(b.upN)} schemes had their approved cost raised (+PKR ${PP.f1(bn(b.up))} Bn); net change <b>PKR ${PP.f1(bn(b.revise))} Bn</b>.` },
+      { v: -b.allocC, t: `<b>This year’s allocation</b> to continuing schemes (PKR ${PP.f1(bn(b.allocC))} Bn) reduces the throw-forward.` },
+      { v: -b.exitTF, t: `<b>${PP.f0(b.exN)} schemes left the book</b> (${PP.f0(b.exFullN)} fully funded; ${PP.f0(b.exOpenN)} left with PKR ${PP.f1(bn(b.exitTF))} Bn still unfunded), which removes that amount.` }
+    ].filter((x) => Math.abs(x.v) >= 50).sort((x, z) => z.v - x.v);
+    $('#reasons').innerHTML = R2.map((x, i) => `<li class="flex gap-3 rounded-xl border ${x.v > 0 ? 'border-orange-500/30' : 'border-emerald-500/25'} bg-navy-950/60 p-3 text-xs text-slate-300 leading-relaxed">
+      <span class="w-6 h-6 shrink-0 rounded-lg flex items-center justify-center font-bold ${x.v > 0 ? 'bg-orange-500/15 text-orange-400' : 'bg-emerald-500/15 text-emerald-400'}">${x.v > 0 ? '+' : '−'}</span>
+      <span>${x.t}${x.go ? ` <a class="text-orange-400 hover:underline" href="${x.go}">See schemes →</a>` : ''}</span></li>`).join('');
+
+    const D = Object.entries(b.byDept).filter(([k]) => k && k !== 'undefined').sort((x, z) => z[1] - x[1]);
+    const top = D.slice(0, 8), mx = Math.max(1, ...top.map((d) => Math.abs(d[1])));
+    $('#dept-title').textContent = `Departments adding most, ${A.label} → ${C.label} (PKR Bn)`;
+    $('#depts').innerHTML = top.map(([d, v]) => `<div class="grid grid-cols-12 items-center gap-2 text-xs"><span class="col-span-5 text-slate-300 truncate" title="${PP.esc(d)}">${PP.esc(d)}</span>
+      <span class="col-span-5 h-2.5 rounded-full bg-navy-800 overflow-hidden"><span class="block h-full rounded-full" style="width:${Math.abs(v) / mx * 100}%;background:${v >= 0 ? 'var(--pp-up)' : 'var(--pp-down)'}"></span></span>
+      <span class="col-span-2 text-right font-semibold text-white">${v >= 0 ? '+' : '−'}${PP.f1(Math.abs(bn(v)))}</span></div>`).join('') || '<p class="text-xs text-slate-400">No change for these filters.</p>';
+
+    // factors for 2026-27
+    const V = PP.inBook(B[2]).filter((r) => pass(r)).map((r) => PP.view(r, B[2])), on = V.filter((v) => !v.isNew);
+    const tok = on.filter((v) => v.token), need5 = on.filter((v) => v.need != null && v.need > 5), stal = on.filter((v) => v.stalled);
+    const b1 = br[1];
+    const F = [
+      ['New commitments outrun funding', `${PP.f1(b1.newAlloc ? b1.newCost / b1.newAlloc : 0)}×`, `Each rupee allocated to new schemes in 2026-27 brings ${PP.f1(b1.newAlloc ? b1.newCost / b1.newAlloc : 0)} rupees of approved cost: PKR ${PP.f1(bn(b1.newCost))} Bn of cost for ${PP.f1(bn(b1.newAlloc))} Bn allocated.`, 'orange', 'projects.html#2026-27&new'],
+      ['Allocation fell while needs rose', `${pct(s2.alloc, s1.alloc)}%`, `Allocation went from PKR ${PP.f1(bn(s1.alloc))} Bn to ${PP.f1(bn(s2.alloc))} Bn, while the throw-forward rose by PKR ${PP.f1(bn(s2.tf - s1.tf))} Bn.`, 'rose', ''],
+      ['Money allocated but not spent', `PKR ${PP.f1(bn(b1.unspent))} Bn`, `Unspent 2025-26 allocation of continuing schemes; ${PP.f0(stal.length)} ongoing schemes recorded no spending in 2025-26 (stalled).`, 'purple', 'projects.html#2026-27&stalled'],
+      ['Token allocations', PP.f0(tok.length), `Ongoing schemes given 3.1% of their cost or less in 2026-27 (PKR ${PP.f1(bn(PP.sum(tok, 'alloc')))} Bn in total); at that pace they take decades.`, 'amber', 'projects.html#2026-27&token'],
+      ['Schemes needing 5+ more years', PP.f0(need5.length), `Ongoing schemes whose throw-forward is more than five times this year’s allocation (PKR ${PP.f1(bn(PP.sum(need5, 'tf')))} Bn throw-forward).`, 'indigo', 'projects.html#2026-27&need5'],
+      ['Older schemes re-entering', PP.f0(b1.oldN), `Schemes with older IDs that were not in the 2025-26 book came back in 2026-27 with PKR ${PP.f1(bn(b1.oldTF))} Bn of throw-forward.`, 'sky', '']
+    ];
+    const tone = { orange: 'border-orange-500/30 text-orange-400', rose: 'border-rose-500/30 text-rose-400', purple: 'border-purple-500/30 text-purple-400', amber: 'border-amber-500/30 text-amber-400', indigo: 'border-indigo-500/30 text-indigo-300', sky: 'border-sky-500/30 text-sky-400' };
+    $('#factors').innerHTML = F.map(([h, v, t, c, go]) => `<${go ? `a href="${go}"` : 'div'} class="block bg-navy-950/70 border ${tone[c].split(' ')[0]} rounded-xl p-4 hover:brightness-110 transition">
+      <span class="block text-[11px] font-bold uppercase tracking-wider ${tone[c].split(' ')[1]}">${h}</span><span class="block text-2xl font-black text-white my-1.5">${v}</span>
+      <span class="block text-xs text-slate-400 leading-relaxed">${t}</span>${go ? '<span class="block text-[11px] text-orange-400 mt-2">See the schemes →</span>' : ''}</${go ? 'a' : 'div'}>`).join('');
+  };
+
+  filters.forEach((s) => s.addEventListener('change', () => { st.f[s.dataset.f] = s.value; draw(); }));
+  $('#reset').addEventListener('click', () => { st.f = {}; draw(); });
+  $$('#step-seg button').forEach((x) => x.addEventListener('click', () => { st.step = Number(x.dataset.step); draw(); }));
+  let t = 0; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(draw, 200); });
+  draw();
+})();
+</script>
+</body></html>

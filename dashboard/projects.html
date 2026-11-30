@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>All projects · PSDP Pulse</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#070a16',
+              900: '#0d1326',
+              850: '#121a35',
+              800: '#172242',
+              750: '#1d2a52',
+              700: '#263666',
+              600: '#384d87',
+            },
+            accent: {
+              orange: '#f97316',
+              amber: '#f59e0b',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+<style data-purpose="scrollbar-and-base">
+    body {
+      background-color: #070a16;
+      color: #e2e8f0;
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070a16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1d2a52;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2b3d75;
+    }
+    .glass-panel {
+      background: rgba(13, 19, 38, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .hero-briefing {
+      background: radial-gradient(130% 120% at 85% 15%, rgba(249, 115, 22, 0.14) 0%, rgba(30, 42, 82, 0.35) 50%, rgba(10, 14, 30, 0.95) 100%),
+                  linear-gradient(180deg, #111831 0%, #0c1224 100%);
+    }
+  </style>
+<script data-purpose="theme-init">
+  // Apply the saved theme before the page paints (dark is the default)
+  (function () { var t = 'dark'; try { t = localStorage.getItem('psdp-theme') || 'dark'; } catch (e) {}
+    document.documentElement.classList.toggle('dark', t !== 'light'); document.documentElement.classList.toggle('light', t === 'light'); })();
+</script>
+<style data-purpose="light-theme">
+    /* Light theme, matching the dashboard's: white panels, soft grey page, slate text, orange accent */
+    html.light { color-scheme: light; }
+    html.light body { background-color: #F7F9FC !important; color: #1E293B; }
+    html.light ::-webkit-scrollbar-track { background: #F7F9FC; }
+    html.light ::-webkit-scrollbar-thumb { background: #CBD5E1; }
+    html.light ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    html.light .glass-panel { background: #FFFFFF; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 1px 2px rgb(15 23 42 / .04), 0 6px 20px rgb(15 23 42 / .06); }
+    html.light .hero-briefing { background: radial-gradient(130% 120% at 85% 15%, rgba(234, 106, 42, .10) 0%, rgba(255, 255, 255, 0) 55%), linear-gradient(180deg, #FFFFFF 0%, #FFF8F2 100%); }
+    /* surfaces */
+    html.light [class~="bg-navy-900"], html.light [class~="bg-navy-900/80"], html.light [class~="bg-navy-900/90"], html.light [class~="bg-navy-950/90"] { background-color: #FFFFFF; }
+    html.light [class~="bg-navy-950/40"], html.light [class~="bg-navy-950/60"], html.light [class~="bg-navy-950/70"] { background-color: #F8FAFC; }
+    html.light [class~="bg-navy-950"] { background-color: #E9EEF5; }
+    html.light [class~="bg-navy-850"] { background-color: #F1F5F9; }
+    html.light [class~="bg-navy-800"] { background-color: #E9EEF5; }
+    html.light [class~="hover:bg-navy-800"]:hover { background-color: #EEF2F7; }
+    html.light [class~="from-navy-900"] { background-image: linear-gradient(180deg, #FFFFFF 0%, #FFF7ED 100%); }
+    html.light [class~="bg-slate-600"] { background-color: #94A3B8; }
+    html.light [class~="bg-blue-600/30"] { background-color: rgb(59 111 224 / .12); }
+    /* lines */
+    html.light [class*="border-navy-7"], html.light [class*="border-navy-8"] { border-color: #E6EAF1; }
+    html.light [class~="border-navy-700"] { border-color: #D9DFE9; }
+    html.light [class~="hover:border-navy-600"]:hover { border-color: #CBD5E1; }
+    /* text */
+    html.light [class~="text-white"]:not([class*="from-orange"]) { color: #0F172A; }
+    html.light [class~="text-slate-200"] { color: #1E293B; }
+    html.light [class~="text-slate-300"] { color: #334155; }
+    html.light [class~="text-slate-400"] { color: #64748B; }
+    html.light [class~="hover:text-white"]:hover { color: #0F172A; }
+    html.light [class~="text-amber-200"], html.light [class~="text-amber-300"], html.light [class~="text-amber-400"], html.light [class~="hover:text-amber-200"]:hover, html.light [class~="hover:text-amber-300"]:hover { color: #B45309; }
+    html.light [class~="text-orange-300"], html.light [class~="text-orange-400"], html.light [class~="hover:text-orange-300"]:hover { color: #C2410C; }
+    html.light [class~="text-sky-300"], html.light [class~="text-sky-400"] { color: #0369A1; }
+    html.light [class~="text-rose-300"], html.light [class~="text-rose-400"] { color: #BE123C; }
+    html.light [class~="text-purple-300"], html.light [class~="text-purple-400"] { color: #7E22CE; }
+    html.light [class~="text-indigo-300"] { color: #4338CA; }
+    html.light [class~="text-emerald-400"] { color: #047857; }
+    html.light [class~="text-blue-200"], html.light [class~="text-blue-400"] { color: #1D4ED8; }
+    html.light [class~="text-yellow-300"] { color: #A16207; }
+    html.light .group:hover [class*="group-hover:text-"] { color: #C2410C; }
+    html.light input::placeholder { color: #94A3B8; }
+  </style>
+<link rel="stylesheet" href="src/tabs.css">
+<style data-purpose="page-tokens">
+    /* Colours for the table grids and charts, matching the page theme */
+    :root { --color-bg:#070A16; --color-panel:#0D1326; --color-fg:#E2E8F0; --color-fg-muted:#94A3B8; --color-border-line:#1D2A52;
+      --px-accent:#F97316; --cds-font-size-caption:12px; --cds-font-weight-medium:500;
+      --pp-up:#F97316; --pp-down:#22C55E; --pp-total:#38BDF8; --pp-gob:#38BDF8; --pp-fpa:#64748B; --pp-new:#F59E0B; --pp-ong:#3B82F6; --pp-tf:#F59E0B; }
+    html.light { --color-bg:#F7F9FC; --color-panel:#FFFFFF; --color-fg:#0F172A; --color-fg-muted:#64748B; --color-border-line:#E6EAF1; --px-accent:#EA6A2A;
+      --pp-up:#EA580C; --pp-down:#16A34A; --pp-total:#0284C7; --pp-gob:#0284C7; --pp-fpa:#94A3B8; --pp-new:#D97706; --pp-ong:#2563EB; --pp-tf:#D97706; }
+    .pp-val { font-size:11px; font-weight:700; fill:var(--color-fg); }
+    .pp-lab { font-size:11px; font-weight:600; fill:var(--color-fg-muted); }
+    .pp-note { font-size:10px; fill:var(--color-fg-muted); }
+    .pp-link { stroke:var(--color-fg-muted); stroke-dasharray:3 3; stroke-width:1; opacity:.6; }
+    .pp-bar { transition:opacity .15s; } .pp-bar:hover { opacity:.8; }
+    .pp-tip { position:absolute; z-index:20; pointer-events:none; opacity:0; transition:opacity .12s; max-width:220px; padding:7px 10px; border-radius:10px;
+      background:var(--color-panel); border:1px solid var(--color-border-line); color:var(--color-fg); font-size:12px; line-height:1.4; box-shadow:0 10px 24px -10px rgb(0 0 0 / .5); }
+    .pp-card { cursor:pointer; text-align:left; }
+    .pp-card[aria-pressed="true"] { outline:2px solid var(--px-accent); outline-offset:2px; }
+    .pp-seg button[aria-pressed="true"] { background:linear-gradient(90deg, rgb(249 115 22 / .22), rgb(245 158 11 / .12)); border-color:rgb(249 115 22 / .45); color:#FDE68A; font-weight:600; }
+    html.light .pp-seg button[aria-pressed="true"] { color:#B45309; }
+    .pp-tab[aria-selected="true"] { background:rgb(249 115 22 / .16); border-color:rgb(249 115 22 / .45); color:#FDE68A; font-weight:600; }
+    html.light .pp-tab[aria-selected="true"] { color:#B45309; }
+    .pp-bar-cell { display:flex; align-items:center; gap:6px; justify-content:flex-end; }
+    .pp-bar-cell i { display:inline-block; width:46px; height:6px; border-radius:4px; background:var(--color-border-line); overflow:hidden; }
+    .pp-bar-cell i b { display:block; height:100%; border-radius:4px; }
+    .pp-pill { display:inline-block; padding:1px 8px; border-radius:999px; font-size:11px; font-weight:600; }
+    .pp-r-Red { background:rgb(239 68 68 / .16); color:#FCA5A5; border:1px solid rgb(239 68 68 / .4); }
+    .pp-r-Orange { background:rgb(249 115 22 / .16); color:#FDBA74; border:1px solid rgb(249 115 22 / .4); }
+    .pp-r-Yellow { background:rgb(234 179 8 / .16); color:#FDE047; border:1px solid rgb(234 179 8 / .4); }
+    .pp-r-Green { background:rgb(34 197 94 / .16); color:#86EFAC; border:1px solid rgb(34 197 94 / .4); }
+    .pp-r-Grey { background:rgb(148 163 184 / .16); color:#CBD5E1; border:1px solid rgb(148 163 184 / .4); }
+    html.light .pp-r-Red { color:#B91C1C; } html.light .pp-r-Orange { color:#C2410C; } html.light .pp-r-Yellow { color:#A16207; }
+    html.light .pp-r-Green { color:#15803D; } html.light .pp-r-Grey { color:#475569; }
+    select.pp-f { appearance:auto; }
+  </style>
+</head>
+<body class="min-h-screen flex bg-navy-950 text-slate-200 antialiased selection:bg-orange-500/30 selection:text-orange-200">
+<!-- BEGIN: LeftSidebar -->
+<aside class="w-64 shrink-0 bg-navy-900 border-r border-navy-750/70 flex flex-col justify-between sticky top-0 h-screen overflow-y-auto z-40" data-purpose="persistent-navigation" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="p-5 flex items-center justify-between border-b border-navy-750/60">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-amber-700 flex items-center justify-center text-navy-950 font-black text-lg shadow-lg shadow-orange-500/25 ring-1 ring-white/20">
+          P
+        </div>
+<div>
+<div class="font-bold text-white text-base leading-tight tracking-tight flex items-center gap-1.5">
+            PSDP Pulse
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+</div>
+<div class="text-[11px] text-slate-400 leading-tight mt-0.5">Balochistan · Dev Intelligence</div>
+</div>
+</div>
+<button class="text-slate-400 hover:text-amber-300 p-1.5 rounded-lg hover:bg-navy-800 transition" title="Open external portal">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- Navigation Groups -->
+<nav class="p-3 space-y-6">
+<!-- MAIN Group -->
+<div>
+<div class="px-3 mb-2 text-[10px] font-bold tracking-wider text-slate-400 uppercase">Main</div>
+<ul class="space-y-1">
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="overview" href="summary.html">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Overview
+            </a>
+</li>
+<li>
+<a class="nav-link active flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-orange-500/20 to-amber-500/10 text-amber-200 border border-orange-500/40 shadow-sm shadow-orange-500/10" aria-current="page" data-nav="projects" href="projects.html">
+<svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 6h16M4 10h16M4 14h10M4 18h7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              All projects
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="insights" href="insights.html">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Insights
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="command-center" href="app.html#dcc">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<circle cx="12" cy="12" r="3"></circle>
+</svg>
+              Command Center
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="provinces" href="app.html#compare">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Balochistan vs provinces
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="problematic" href="app.html#problems">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Problematic schemes
+            </a>
+</li>
+</ul>
+</div>
+<!-- PORTFOLIO ANALYSIS Group -->
+<div>
+<div class="px-3 mb-2 text-[10px] font-bold tracking-wider text-slate-400 uppercase">Portfolio Analysis</div>
+<ul class="space-y-1">
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="repeats" href="app.html#repeats">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Repeats &amp; duplicates
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="age" href="app.html#completion">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Age &amp; completion
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="legacy" href="app.html#legacy">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Legacy schemes
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="continuous" href="app.html#funding">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Continuous funding
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="root-causes" href="app.html#causes">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Root causes
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="districts" href="app.html#places">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Districts &amp; departments
+            </a>
+</li>
+</ul>
+</div>
+<!-- DECISIONS Group -->
+<div>
+<div class="px-3 mb-2 text-[10px] font-bold tracking-wider text-slate-400 uppercase">Decisions</div>
+<ul class="space-y-1">
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="recovery" href="app.html#recovery">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Recovery &amp; simulator
+            </a>
+</li>
+<li>
+<a class="nav-link flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition" data-nav="profile" href="app.html#profile">
+<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+              Scheme profile
+            </a>
+</li>
+</ul>
+</div>
+</nav>
+</div>
+<div class="p-4 border-t border-navy-750/60 bg-navy-950/40 text-[11px] text-slate-400 flex items-center justify-between">
+<span>Year 2026-27</span>
+<span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">2026-27</span>
+</div>
+</aside>
+<!-- END: LeftSidebar -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- BEGIN: TopHeaderBar -->
+<header class="sticky top-0 z-30 bg-navy-950/90 backdrop-blur-xl border-b border-navy-750/70 px-6 py-3.5 flex flex-wrap items-center justify-between gap-4" data-purpose="top-header">
+<div>
+<h1 class="text-lg font-bold text-white tracking-tight flex items-center gap-2">All projects
+<span class="text-[11px] font-normal text-slate-400 px-2 py-0.5 rounded-full bg-navy-850 border border-navy-750" id="page-badge">PSDP 2026-27</span>
+</h1>
+<p class="text-xs text-slate-400">Every scheme in the chosen PSDP book: progress, stalled and problematic schemes, allocation and years still needed</p>
+</div>
+<div class="flex items-center gap-2.5 flex-wrap">
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-900 border border-navy-750 text-xs font-medium text-slate-200 hover:bg-navy-800 transition" href="summary.html">Overview</a>
+<a class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-900 border border-navy-750 text-xs font-medium text-slate-200 hover:bg-navy-800 transition" href="app.html#dcc">Command Center</a>
+<button class="p-2 rounded-xl bg-navy-900 border border-navy-750 text-slate-300 hover:text-white hover:border-navy-600 transition" id="theme-toggle" title="Switch light or dark theme" aria-label="Switch light or dark theme" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+</div>
+</header>
+<!-- END: TopHeaderBar -->
+<main class="p-6 space-y-6 max-w-[1600px] w-full mx-auto">
+<!-- Book and filters -->
+<section class="bg-navy-900/80 border border-navy-750/70 rounded-2xl p-4 md:p-5 space-y-3.5" data-purpose="filters">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-3 flex-wrap">
+<span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">PSDP book</span>
+<div class="pp-seg flex gap-1.5 p-1 bg-navy-950 rounded-xl border border-navy-750 text-xs" role="group" aria-label="PSDP book" id="book-seg">
+<button type="button" class="px-3 py-1 rounded-lg border border-transparent text-slate-300" data-book="2425" aria-pressed="false">2024-25</button>
+<button type="button" class="px-3 py-1 rounded-lg border border-transparent text-slate-300" data-book="2526" aria-pressed="false">2025-26</button>
+<button type="button" class="px-3 py-1 rounded-lg border border-transparent text-slate-300" data-book="2627" aria-pressed="true">2026-27</button>
+</div>
+</div>
+<div class="flex items-center gap-3 text-[11px] text-slate-400"><span id="match-note">—</span>
+<button type="button" class="px-3 py-1.5 rounded-xl bg-navy-850 hover:bg-navy-800 border border-navy-700 text-xs text-slate-300 hover:text-white transition" id="reset">Reset filters</button></div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 text-xs">
+<label class="block"><span class="block text-[10px] uppercase font-semibold text-slate-400 mb-1">Year</span><select class="pp-f bg-navy-950 border border-navy-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:border-orange-500 focus:outline-none w-full" id="year-sel" aria-label="Year (PSDP book)"><option value="2425">2024-25</option><option value="2526">2025-26</option><option value="2627" selected>2026-27</option></select></label>
+<label class="block"><span class="block text-[10px] uppercase font-semibold text-slate-400 mb-1">Division</span><select class="pp-f bg-navy-950 border border-navy-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:border-orange-500 focus:outline-none w-full" data-f="division"></select></label>
+<label class="block"><span class="block text-[10px] uppercase font-semibold text-slate-400 mb-1">District</span><select class="pp-f bg-navy-950 border border-navy-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:border-orange-500 focus:outline-none w-full" data-f="district"></select></label>
+<label class="block"><span class="block text-[10px] uppercase font-semibold text-slate-400 mb-1">Department</span><select class="pp-f bg-navy-950 border border-navy-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:border-orange-500 focus:outline-none w-full" data-f="dept"></select></label>
+<label class="block"><span class="block text-[10px] uppercase font-semibold text-slate-400 mb-1">Sector</span><select class="pp-f bg-navy-950 border border-navy-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:border-orange-500 focus:outline-none w-full" data-f="sector"></select></label>
+<label class="block"><span class="block text-[10px] uppercase font-semibold text-slate-400 mb-1">Status in this book</span><select class="pp-f bg-navy-950 border border-navy-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:border-orange-500 focus:outline-none w-full" data-f="status"><option value="">New and ongoing</option><option>New</option><option>Ongoing</option></select></label>
+<label class="block"><span class="block text-[10px] uppercase font-semibold text-slate-400 mb-1">Risk class (2026-27)</span><select class="pp-f bg-navy-950 border border-navy-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:border-orange-500 focus:outline-none w-full" data-f="risk"><option value="">All classes</option><option>Red</option><option>Orange</option><option>Yellow</option><option>Green</option><option>Grey</option></select></label>
+</div>
+</section>
+
+<!-- Financial progress -->
+<section class="bg-navy-900/90 border border-navy-750/80 rounded-2xl p-6 space-y-4" data-purpose="progress">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-navy-750/70 pb-3">
+<div><h3 class="text-base font-bold text-white">How far have the schemes got?</h3>
+<p class="text-xs text-slate-400 mt-0.5">Financial progress = expenditure up to June ÷ approved cost (the book’s “Fin: Achv %” column). Press a card to list those schemes.</p></div>
+<p class="text-[11px] text-slate-400" id="alloc-note"></p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3.5">
+<button type="button" class="pp-card bg-navy-950/70 border border-sky-500/30 rounded-xl p-4 flex flex-col justify-between hover:border-sky-500/60 transition group" data-card="all" aria-pressed="false">
+<span class="flex items-center justify-between w-full"><span class="text-[11px] font-bold text-sky-400 tracking-wider uppercase">All schemes</span><span class="text-xs text-sky-400">▦</span></span>
+<span class="block my-2"><span class="block text-2xl font-black text-white" data-v="all">—</span><span class="block text-xs text-slate-400 mt-0.5" data-s="all">in this book</span></span>
+<span class="block w-full pt-2 border-t border-navy-800"><span class="flex justify-between text-[11px] text-slate-400"><span data-l="all"></span><span class="text-white font-semibold" data-r="all"></span></span>
+<span class="block w-full h-1.5 bg-navy-800 rounded-full overflow-hidden mt-1.5"><span class="block h-full bg-sky-400 rounded-full" style="width:0%" data-b="all"></span></span></span>
+</button>
+
+<button type="button" class="pp-card bg-navy-950/70 border border-emerald-500/30 rounded-xl p-4 flex flex-col justify-between hover:border-emerald-500/60 transition group" data-card="b75" aria-pressed="false">
+<span class="flex items-center justify-between w-full"><span class="text-[11px] font-bold text-emerald-400 tracking-wider uppercase">75% or more spent</span><span class="text-xs text-emerald-400">✓</span></span>
+<span class="block my-2"><span class="block text-2xl font-black text-white" data-v="b75">—</span><span class="block text-xs text-slate-400 mt-0.5" data-s="b75">closest to completion</span></span>
+<span class="block w-full pt-2 border-t border-navy-800"><span class="flex justify-between text-[11px] text-slate-400"><span data-l="b75"></span><span class="text-white font-semibold" data-r="b75"></span></span>
+<span class="block w-full h-1.5 bg-navy-800 rounded-full overflow-hidden mt-1.5"><span class="block h-full bg-emerald-400 rounded-full" style="width:0%" data-b="b75"></span></span></span>
+</button>
+
+<button type="button" class="pp-card bg-navy-950/70 border border-yellow-500/30 rounded-xl p-4 flex flex-col justify-between hover:border-yellow-500/60 transition group" data-card="b50" aria-pressed="false">
+<span class="flex items-center justify-between w-full"><span class="text-[11px] font-bold text-yellow-300 tracking-wider uppercase">50–74% spent</span><span class="text-xs text-yellow-300">◑</span></span>
+<span class="block my-2"><span class="block text-2xl font-black text-white" data-v="b50">—</span><span class="block text-xs text-slate-400 mt-0.5" data-s="b50">past the halfway mark</span></span>
+<span class="block w-full pt-2 border-t border-navy-800"><span class="flex justify-between text-[11px] text-slate-400"><span data-l="b50"></span><span class="text-white font-semibold" data-r="b50"></span></span>
+<span class="block w-full h-1.5 bg-navy-800 rounded-full overflow-hidden mt-1.5"><span class="block h-full bg-yellow-400 rounded-full" style="width:0%" data-b="b50"></span></span></span>
+</button>
+
+<button type="button" class="pp-card bg-navy-950/70 border border-amber-500/30 rounded-xl p-4 flex flex-col justify-between hover:border-amber-500/60 transition group" data-card="b25" aria-pressed="false">
+<span class="flex items-center justify-between w-full"><span class="text-[11px] font-bold text-amber-400 tracking-wider uppercase">25–49% spent</span><span class="text-xs text-amber-400">◔</span></span>
+<span class="block my-2"><span class="block text-2xl font-black text-white" data-v="b25">—</span><span class="block text-xs text-slate-400 mt-0.5" data-s="b25">under way</span></span>
+<span class="block w-full pt-2 border-t border-navy-800"><span class="flex justify-between text-[11px] text-slate-400"><span data-l="b25"></span><span class="text-white font-semibold" data-r="b25"></span></span>
+<span class="block w-full h-1.5 bg-navy-800 rounded-full overflow-hidden mt-1.5"><span class="block h-full bg-amber-400 rounded-full" style="width:0%" data-b="b25"></span></span></span>
+</button>
+
+<button type="button" class="pp-card bg-navy-950/70 border border-orange-500/30 rounded-xl p-4 flex flex-col justify-between hover:border-orange-500/60 transition group" data-card="b1" aria-pressed="false">
+<span class="flex items-center justify-between w-full"><span class="text-[11px] font-bold text-orange-400 tracking-wider uppercase">1–24% spent</span><span class="text-xs text-orange-400">◌</span></span>
+<span class="block my-2"><span class="block text-2xl font-black text-white" data-v="b1">—</span><span class="block text-xs text-slate-400 mt-0.5" data-s="b1">early stage</span></span>
+<span class="block w-full pt-2 border-t border-navy-800"><span class="flex justify-between text-[11px] text-slate-400"><span data-l="b1"></span><span class="text-white font-semibold" data-r="b1"></span></span>
+<span class="block w-full h-1.5 bg-navy-800 rounded-full overflow-hidden mt-1.5"><span class="block h-full bg-orange-400 rounded-full" style="width:0%" data-b="b1"></span></span></span>
+</button>
+
+<button type="button" class="pp-card bg-navy-950/70 border border-slate-500/30 rounded-xl p-4 flex flex-col justify-between hover:border-slate-500/60 transition group" data-card="b0" aria-pressed="false">
+<span class="flex items-center justify-between w-full"><span class="text-[11px] font-bold text-slate-400 tracking-wider uppercase">Nothing spent yet</span><span class="text-xs text-slate-400">○</span></span>
+<span class="block my-2"><span class="block text-2xl font-black text-white" data-v="b0">—</span><span class="block text-xs text-slate-400 mt-0.5" data-s="b0">no expenditure to June</span></span>
+<span class="block w-full pt-2 border-t border-navy-800"><span class="flex justify-between text-[11px] text-slate-400"><span data-l="b0"></span><span class="text-white font-semibold" data-r="b0"></span></span>
+<span class="block w-full h-1.5 bg-navy-800 rounded-full overflow-hidden mt-1.5"><span class="block h-full bg-slate-400 rounded-full" style="width:0%" data-b="b0"></span></span></span>
+</button>
+
+</div>
+<div class="rounded-xl border border-navy-750/70 bg-navy-950/60 px-4 py-3 text-xs text-slate-400 flex items-start gap-3">
+<span class="text-amber-400 font-bold">Physical progress</span>
+<span>is not printed in the PSDP books (2024-25, 2025-26 and 2026-27 all give cost, expenditure, allocation, financial achievement, financial target and throw-forward only), so physical progress is shown as 0 (no data). Financial progress above is the closest measure the books give; physical progress would need field or department reports.</span>
+</div>
+</section>
+
+<!-- Attention -->
+<section class="bg-navy-900/90 border border-navy-750/80 rounded-2xl p-6 space-y-4" data-purpose="attention">
+<div class="border-b border-navy-750/70 pb-3"><h3 class="text-base font-bold text-white">Which schemes need attention?</h3>
+<p class="text-xs text-slate-400 mt-0.5" id="attn-note">Risk classes are scored for the 2026-27 book. Stalled = an ongoing scheme whose expenditure did not move in the previous year.</p></div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+<button type="button" class="pp-card bg-navy-950/70 border border-rose-500/30 rounded-xl p-4 flex flex-col justify-between hover:border-rose-500/60 transition group" data-card="red" aria-pressed="false">
+<span class="flex items-center justify-between w-full"><span class="text-[11px] font-bold text-rose-400 tracking-wider uppercase">Red · critical</span><span class="text-xs text-rose-400">⚠</span></span>
+<span class="block my-2"><span class="block text-2xl font-black text-white" data-v="red">—</span><span class="block text-xs text-slate-400 mt-0.5" data-s="red">ongoing, highest risk</span></span>
+<span class="block w-full pt-2 border-t border-navy-800"><span class="flex justify-between text-[11px] text-slate-400"><span data-l="red"></span><span class="text-white font-semibold" data-r="red"></span></span>
+<span class="block w-full h-1.5 bg-navy-800 rounded-full overflow-hidden mt-1.5"><span class="block h-full bg-rose-400 rounded-full" style="width:0%" data-b="red"></span></span></span>
+</button>
+
+<button type="button" class="pp-card bg-navy-950/70 border border-orange-500/30 rounded-xl p-4 flex flex-col justify-between hover:border-orange-500/60 transition group" data-card="orange" aria-pressed="false">
+<span class="flex items-center justify-between w-full"><span class="text-[11px] font-bold text-orange-400 tracking-wider uppercase">Orange · high</span><span class="text-xs text-orange-400">▲</span></span>
+<span class="block my-2"><span class="block text-2xl font-black text-white" data-v="orange">—</span><span class="block text-xs text-slate-400 mt-0.5" data-s="orange">ongoing, high risk</span></span>
+<span class="block w-full pt-2 border-t border-navy-800"><span class="flex justify-between text-[11px] text-slate-400"><span data-l="orange"></span><span class="text-white font-semibold" data-r="orange"></span></span>
+<span class="block w-full h-1.5 bg-navy-800 rounded-full overflow-hidden mt-1.5"><span class="block h-full bg-orange-400 rounded-full" style="width:0%" data-b="orange"></span></span></span>
+</button>
+
+<button type="button" class="pp-card bg-navy-950/70 border border-yellow-500/30 rounded-xl p-4 flex flex-col justify-between hover:border-yellow-500/60 transition group" data-card="yellow" aria-pressed="false">
+<span class="flex items-center justify-between w-full"><span class="text-[11px] font-bold text-yellow-300 tracking-wider uppercase">Yellow · moderate</span><span class="text-xs text-yellow-300">●</span></span>
+<span class="block my-2"><span class="block text-2xl font-black text-white" data-v="yellow">—</span><span class="block text-xs text-slate-400 mt-0.5" data-s="yellow">ongoing</span></span>
+<span class="block w-full pt-2 border-t border-navy-800"><span class="flex justify-between text-[11px] text-slate-400"><span data-l="yellow"></span><span class="text-white font-semibold" data-r="yellow"></span></span>
+<span class="block w-full h-1.5 bg-navy-800 rounded-full overflow-hidden mt-1.5"><span class="block h-full bg-yellow-400 rounded-full" style="width:0%" data-b="yellow"></span></span></span>
+</button>
+
+<button type="button" class="pp-card bg-navy-950/70 border border-emerald-500/30 rounded-xl p-4 flex flex-col justify-between hover:border-emerald-500/60 transition group" data-card="green" aria-pressed="false">
+<span class="flex items-center justify-between w-full"><span class="text-[11px] font-bold text-emerald-400 tracking-wider uppercase">Green · on track</span><span class="text-xs text-emerald-400">●</span></span>
+<span class="block my-2"><span class="block text-2xl font-black text-white" data-v="green">—</span><span class="block text-xs text-slate-400 mt-0.5" data-s="green">ongoing</span></span>
+<span class="block w-full pt-2 border-t border-navy-800"><span class="flex justify-between text-[11px] text-slate-400"><span data-l="green"></span><span class="text-white font-semibold" data-r="green"></span></span>
+<span class="block w-full h-1.5 bg-navy-800 rounded-full overflow-hidden mt-1.5"><span class="block h-full bg-emerald-400 rounded-full" style="width:0%" data-b="green"></span></span></span>
+</button>
+
+<button type="button" class="pp-card bg-navy-950/70 border border-purple-500/30 rounded-xl p-4 flex flex-col justify-between hover:border-purple-500/60 transition group" data-card="stalled" aria-pressed="false">
+<span class="flex items-center justify-between w-full"><span class="text-[11px] font-bold text-purple-400 tracking-wider uppercase">Stalled (dead)</span><span class="text-xs text-purple-400">⏸</span></span>
+<span class="block my-2"><span class="block text-2xl font-black text-white" data-v="stalled">—</span><span class="block text-xs text-slate-400 mt-0.5" data-s="stalled">no spending in the year before</span></span>
+<span class="block w-full pt-2 border-t border-navy-800"><span class="flex justify-between text-[11px] text-slate-400"><span data-l="stalled"></span><span class="text-white font-semibold" data-r="stalled"></span></span>
+<span class="block w-full h-1.5 bg-navy-800 rounded-full overflow-hidden mt-1.5"><span class="block h-full bg-purple-400 rounded-full" style="width:0%" data-b="stalled"></span></span></span>
+</button>
+
+<button type="button" class="pp-card bg-navy-950/70 border border-amber-500/30 rounded-xl p-4 flex flex-col justify-between hover:border-amber-500/60 transition group" data-card="long" aria-pressed="false">
+<span class="flex items-center justify-between w-full"><span class="text-[11px] font-bold text-amber-400 tracking-wider uppercase">Over 5 years old</span><span class="text-xs text-amber-400">◷</span></span>
+<span class="block my-2"><span class="block text-2xl font-black text-white" data-v="long">—</span><span class="block text-xs text-slate-400 mt-0.5" data-s="long">ongoing, ID older than 5 years</span></span>
+<span class="block w-full pt-2 border-t border-navy-800"><span class="flex justify-between text-[11px] text-slate-400"><span data-l="long"></span><span class="text-white font-semibold" data-r="long"></span></span>
+<span class="block w-full h-1.5 bg-navy-800 rounded-full overflow-hidden mt-1.5"><span class="block h-full bg-amber-400 rounded-full" style="width:0%" data-b="long"></span></span></span>
+</button>
+
+<button type="button" class="pp-card bg-navy-950/70 border border-indigo-500/30 rounded-xl p-4 flex flex-col justify-between hover:border-indigo-500/60 transition group" data-card="need5" aria-pressed="false">
+<span class="flex items-center justify-between w-full"><span class="text-[11px] font-bold text-indigo-300 tracking-wider uppercase">Need 5+ more years</span><span class="text-xs text-indigo-300">⏱</span></span>
+<span class="block my-2"><span class="block text-2xl font-black text-white" data-v="need5">—</span><span class="block text-xs text-slate-400 mt-0.5" data-s="need5">at this year’s allocation</span></span>
+<span class="block w-full pt-2 border-t border-navy-800"><span class="flex justify-between text-[11px] text-slate-400"><span data-l="need5"></span><span class="text-white font-semibold" data-r="need5"></span></span>
+<span class="block w-full h-1.5 bg-navy-800 rounded-full overflow-hidden mt-1.5"><span class="block h-full bg-indigo-400 rounded-full" style="width:0%" data-b="need5"></span></span></span>
+</button>
+
+<button type="button" class="pp-card bg-navy-950/70 border border-rose-500/30 rounded-xl p-4 flex flex-col justify-between hover:border-rose-500/60 transition group" data-card="token" aria-pressed="false">
+<span class="flex items-center justify-between w-full"><span class="text-[11px] font-bold text-rose-400 tracking-wider uppercase">Token allocation</span><span class="text-xs text-rose-400">↓</span></span>
+<span class="block my-2"><span class="block text-2xl font-black text-white" data-v="token">—</span><span class="block text-xs text-slate-400 mt-0.5" data-s="token">≤ 3.1% of cost this year</span></span>
+<span class="block w-full pt-2 border-t border-navy-800"><span class="flex justify-between text-[11px] text-slate-400"><span data-l="token"></span><span class="text-white font-semibold" data-r="token"></span></span>
+<span class="block w-full h-1.5 bg-navy-800 rounded-full overflow-hidden mt-1.5"><span class="block h-full bg-rose-400 rounded-full" style="width:0%" data-b="token"></span></span></span>
+</button>
+
+</div>
+</section>
+
+<!-- Scheme list -->
+<section class="bg-navy-900/90 border border-navy-750/80 rounded-2xl p-6 space-y-4" data-purpose="schemes">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+<div><h3 class="text-base font-bold text-white" id="list-title">All schemes</h3>
+<p class="text-xs text-slate-400 mt-0.5">PKR million as printed. Press a row to open the scheme profile. Use the box above the table to search it.</p></div>
+<div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Scheme lists" id="tabs">
+<button type="button" role="tab" class="pp-tab px-3 py-1 rounded-lg text-xs text-slate-300 bg-navy-850 border border-navy-700" data-tab="all" aria-selected="true">All</button>
+<button type="button" role="tab" class="pp-tab px-3 py-1 rounded-lg text-xs text-slate-300 bg-navy-850 border border-navy-700" data-tab="b75" aria-selected="false">75%+ spent</button>
+<button type="button" role="tab" class="pp-tab px-3 py-1 rounded-lg text-xs text-slate-300 bg-navy-850 border border-navy-700" data-tab="stalled" aria-selected="false">Stalled</button>
+<button type="button" role="tab" class="pp-tab px-3 py-1 rounded-lg text-xs text-slate-300 bg-navy-850 border border-navy-700" data-tab="problem" aria-selected="false">Problematic (Red + Orange)</button>
+<button type="button" role="tab" class="pp-tab px-3 py-1 rounded-lg text-xs text-slate-300 bg-navy-850 border border-navy-700" data-tab="long" aria-selected="false">Over 5 years old</button>
+<button type="button" role="tab" class="pp-tab px-3 py-1 rounded-lg text-xs text-slate-300 bg-navy-850 border border-navy-700" data-tab="need5" aria-selected="false">Need 5+ years</button>
+<button type="button" role="tab" class="pp-tab px-3 py-1 rounded-lg text-xs text-slate-300 bg-navy-850 border border-navy-700" data-tab="token" aria-selected="false">Token allocation</button>
+</div>
+</div>
+<div id="list-box">
+<table class="px-table" id="list"><thead><tr>
+<th>Scheme · Project ID · district · department</th><th>Status</th><th class="n">Approved cost</th><th class="n">Spent to June</th><th class="n">Fin. progress</th>
+<th class="n" id="th-alloc">Allocation</th><th class="n">Fin. target</th><th class="n">Throw-forward</th><th class="n">Age (yrs)</th><th class="n">Years needed</th><th>Risk 2026-27</th>
+</tr></thead><tbody></tbody></table>
+</div>
+</section>
+
+<footer class="pt-4 pb-10 text-xs text-slate-400 border-t border-navy-750/60">
+<p class="font-medium text-slate-300">Sources: PSDP Balochistan 2024-25, 2025-26 and 2026-27 (Original), P&amp;D Department, Government of Balochistan; each scheme row as printed (PKR million). New / ongoing follows each book’s abstract (new = Project ID of that year).</p>
+<p class="text-[11px] mt-0.5">Throw-forward = approved cost − expenditure − allocation (the book’s Thr: Fwd column). Years needed = throw-forward ÷ this year’s allocation. Where a book gives no data for a measure, 0 is shown with a note.</p>
+</footer>
+
+</main>
+</div>
+<script src="data/bundle.js"></script>
+<script src="src/tabulator.min.js"></script>
+<script src="src/tabs.js"></script>
+<script src="src/pages.js"></script>
+<script data-purpose="all-projects">
+(() => {
+  if (!PP.ok) { document.getElementById('match-note').textContent = 'The data file could not load (data/bundle.js).'; return; }
+  const $ = (s) => document.querySelector(s), $$ = (s) => Array.from(document.querySelectorAll(s));
+  const st = { book: '2627', tab: 'all', band: '', f: {} };
+  // #problem, #stalled, #b75 … pick a list; #2025-26 / #2024-25 pick a book
+  const hash = decodeURIComponent((location.hash || '').slice(1));
+  const HB = { '2024-25': '2425', '2025-26': '2526', '2026-27': '2627' };
+  hash.split('&').forEach((h) => { if (HB[h]) st.book = HB[h]; else if (h) st.tab = h; });
+  if (['ongoing', 'new'].includes(st.tab)) { st.f.status = st.tab === 'new' ? 'New' : 'Ongoing'; st.tab = 'all'; }
+
+  const BANDS = { b75: (v) => v.fp >= 0.75, b50: (v) => v.fp >= 0.5 && v.fp < 0.75, b25: (v) => v.fp >= 0.25 && v.fp < 0.5, b1: (v) => v.exp > 0 && v.fp < 0.25, b0: (v) => v.exp <= 0 };
+  const TABS = { all: () => true, b75: BANDS.b75, stalled: (v) => v.stalled, problem: (v) => !v.isNew && (v.risk === 'Red' || v.risk === 'Orange'), long: (v) => !v.isNew && v.age > 5,
+    need5: (v) => !v.isNew && v.need != null && v.need > 5, token: (v) => v.token };
+  const TITLES = { all: 'All schemes', b75: 'Schemes with 75% or more of their cost spent', stalled: 'Stalled (dead) schemes', problem: 'Problematic schemes (Red + Orange, 2026-27)',
+    long: 'Ongoing schemes more than 5 years old', need5: 'Schemes needing 5 or more years at this year’s allocation', token: 'Ongoing schemes on a token allocation' };
+
+  const filters = $$('select[data-f]');
+  const views = () => { const B = PP.book(st.book); return PP.inBook(B).map((r) => PP.view(r, B)); };
+  const pass = (v, skip) => filters.every((s) => { const k = s.dataset.f, x = st.f[k]; return !x || k === skip || String(v[k]) === x; });
+
+  const set = (id, v, s, l, r, bar) => {
+    const q = (a) => document.querySelector(`[data-${a}="${id}"]`);
+    if (v != null) q('v').textContent = v; if (s != null) q('s').textContent = s; if (l != null) q('l').textContent = l; if (r != null) q('r').textContent = r;
+    if (bar != null) q('b').style.width = Math.max(0, Math.min(100, bar)) + '%';
+  };
+
+  const table = $('#list');
+  const cols = [
+    { f: 'title', cell: (td, v) => { td.innerHTML = `<span class="block text-white font-medium leading-snug">${PP.esc(v.title)}</span><span class="block text-[11px] text-slate-400 mt-0.5">${PP.esc(v.id)} · ${PP.esc(v.district)} · ${PP.esc(v.dept)}</span>`; } },
+    { f: 'status' },
+    { f: 'cost', fmt: PP.f1, cls: 'n' }, { f: 'exp', fmt: PP.f1, cls: 'n' },
+    { f: 'fp', cls: 'n', cell: (td, v) => { const p = Math.round(v.fp * 100); const c = p >= 75 ? '#22C55E' : p >= 50 ? '#EAB308' : p >= 25 ? '#F59E0B' : p > 0 ? '#F97316' : '#64748B';
+        td.innerHTML = `<span class="pp-bar-cell"><i><b style="width:${Math.min(100, p)}%;background:${c}"></b></i>${p}%</span>`; } },
+    { f: 'alloc', fmt: PP.f1, cls: 'n' }, { f: 'target', cls: 'n', cell: (td, v) => { td.textContent = Math.round(v.target * 100) + '%'; } },
+    { f: 'tf', fmt: PP.f1, cls: 'n' }, { f: 'age', cls: 'n', cell: (td, v) => { td.textContent = v.isNew ? 'new' : v.age; } },
+    { f: 'need', cls: 'n', cell: (td, v) => { td.textContent = v.need == null ? 'no allocation' : v.tf <= 0.01 ? 'fully funded' : PP.f1(v.need); } },
+    { f: 'risk', cell: (td, v) => { td.innerHTML = v.risk ? `<span class="pp-pill pp-r-${v.risk}">${v.risk}</span>` : '<span class="text-slate-400">—</span>'; } }
+  ];
+  const open = (v) => { location.href = 'app.html?scheme=' + encodeURIComponent(v.id) + '#profile'; };
+
+  const draw = () => {
+    const B = PP.book(st.book), all = views();
+    // filter options follow the other filters
+    filters.forEach((s) => { const k = s.dataset.f; if (k === 'status' || k === 'risk') return; const firsts = { division: 'All divisions', district: 'All districts', dept: 'All departments', sector: 'All sectors' };
+      PP.fill(s, all.filter((v) => pass(v, k)).map((v) => v[k]), firsts[k]); s.value = st.f[k] || ''; });
+    const riskSel = $('select[data-f="risk"]'); riskSel.disabled = st.book !== '2627'; if (riskSel.disabled) { riskSel.value = ''; delete st.f.risk; }
+    const base = all.filter((v) => pass(v));
+    const on = base.filter((v) => !v.isNew), alloc = PP.sum(base, 'alloc');
+    $('#match-note').textContent = `${PP.f0(base.length)} of ${PP.f0(all.length)} schemes in PSDP ${B.label}`;
+    $('#alloc-note').textContent = `Allocation ${B.label}: PKR ${PP.bn(alloc)} Bn to these schemes`;
+    $('#th-alloc').textContent = `Allocation ${B.label}`;
+    document.getElementById('page-badge').textContent = 'PSDP ' + B.label;
+    $$('#book-seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.book === st.book)));
+    $('#year-sel').value = st.book; // the Year filter and the book switch always show the same choice
+
+    // progress cards (bar = share of schemes)
+    set('all', PP.f0(base.length), `${PP.f0(base.length - on.length)} new · ${PP.f0(on.length)} ongoing`, 'Allocation', `PKR ${PP.bn(alloc)} Bn`, base.length ? 100 : 0);
+    Object.entries(BANDS).forEach(([k, f]) => { const g = base.filter(f); set(k, PP.f0(g.length), null, `${PP.pc(g.length, base.length)}% of schemes`, `PKR ${PP.bn(PP.sum(g, 'alloc'))} Bn`, PP.pc(g.length, base.length)); });
+
+    // attention cards (bar = share of ongoing)
+    const is27 = st.book === '2627';
+    ['Red', 'Orange', 'Yellow', 'Green'].forEach((c) => { const g = on.filter((v) => v.risk === c);
+      set(c.toLowerCase(), PP.f0(is27 ? g.length : 0), is27 ? null : 'scored for 2026-27 only', `${PP.pc(g.length, on.length)}% of ongoing`, `PKR ${PP.bn(PP.sum(g, 'tf'))} Bn TF`, PP.pc(g.length, on.length)); });
+    const stal = base.filter(TABS.stalled);
+    set('stalled', PP.f0(stal.length), st.book === '2425' ? 'needs the 2023-24 book (not in sources)' : `no spending in ${PP.BOOKS[PP.BOOKS.indexOf(B) - 1].label}`, `${PP.pc(stal.length, on.length)}% of ongoing`, `PKR ${PP.bn(PP.sum(stal, 'alloc'))} Bn alloc.`, PP.pc(stal.length, on.length));
+    [['long', TABS.long, 'tf'], ['need5', TABS.need5, 'tf'], ['token', TABS.token, 'alloc']].forEach(([k, f, m]) => { const g = base.filter(f);
+      set(k, PP.f0(g.length), null, `${PP.pc(g.length, on.length)}% of ongoing`, `PKR ${PP.bn(PP.sum(g, m))} Bn ${m === 'tf' ? 'TF' : 'alloc.'}`, PP.pc(g.length, on.length)); });
+    $('#attn-note').textContent = is27 ? 'Risk classes are scored for the 2026-27 book. Stalled = an ongoing scheme whose expenditure did not move in the previous year. TF = throw-forward.'
+      : `Risk classes are scored for the 2026-27 book only, so they show 0 for ${B.label}. Stalled = an ongoing scheme whose expenditure did not move in the previous year. TF = throw-forward.`;
+
+    // list
+    $$('.pp-card').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.card === (st.band || (st.tab !== 'all' ? st.tab : '')) )));
+    $$('#tabs .pp-tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === st.tab)));
+    let rows = base.filter(TABS[st.tab] || TABS.all); if (st.band) rows = rows.filter(BANDS[st.band]);
+    rows.sort((a, b) => (st.tab === 'b75' || st.band ? (b.fp - a.fp) || (b.tf - a.tf) : st.tab === 'need5' ? b.need - a.need : st.tab === 'long' ? b.age - a.age : b.tf - a.tf));
+    $('#list-title').textContent = (st.band && st.tab === 'all' ? { b75: 'Schemes with 75% or more spent', b50: 'Schemes with 50–74% spent', b25: 'Schemes with 25–49% spent', b1: 'Schemes with 1–24% spent', b0: 'Schemes with nothing spent yet' }[st.band] : TITLES[st.tab] || TITLES.all) + ` · ${PP.f0(rows.length)}`;
+    const tb = table.tBodies[0];
+    if (!rows.length || !window.pxGrid) {
+      table._tbzFeed = null;
+      const msg = st.tab === 'problem' && !is27 ? `Risk classes are scored for the 2026-27 book only; there is no data for ${B.label}.` : st.tab === 'stalled' && st.book === '2425' ? 'Stalled schemes need the previous (2023-24) book, which is not in the sources.' : 'No schemes match these filters.';
+      tb.innerHTML = `<tr><td colspan="${cols.length}">${PP.esc(msg)}</td></tr>`;
+    } else { tb.replaceChildren(); window.pxGrid.feed(table, rows, cols, open); }
+  };
+
+  $$('#book-seg button').forEach((b) => b.addEventListener('click', () => { st.book = b.dataset.book; history.replaceState(null, '', '#' + PP.book(st.book).label + (st.tab !== 'all' ? '&' + st.tab : '')); draw(); }));
+  filters.forEach((s) => s.addEventListener('change', () => { st.f[s.dataset.f] = s.value; draw(); }));
+  $('#year-sel').addEventListener('change', (e) => { st.book = e.target.value; history.replaceState(null, '', '#' + PP.book(st.book).label + (st.tab !== 'all' ? '&' + st.tab : '')); draw(); });
+  $('#reset').addEventListener('click', () => { st.f = {}; st.band = ''; st.tab = 'all'; draw(); });
+  $$('.pp-card').forEach((c) => c.addEventListener('click', () => {
+    const k = c.dataset.card;
+    if (BANDS[k]) { st.band = st.band === k ? '' : k; st.tab = 'all'; }
+    else if (k === 'all') { st.band = ''; st.tab = 'all'; }
+    else { st.band = ''; st.tab = ['red', 'orange'].includes(k) ? 'problem' : TABS[k] ? k : 'all'; if (['red', 'orange', 'yellow', 'green'].includes(k)) { st.f.risk = k[0].toUpperCase() + k.slice(1); if (k === 'yellow' || k === 'green') st.tab = 'all'; } }
+    draw(); document.getElementById('list-box').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+  $$('#tabs .pp-tab').forEach((t) => t.addEventListener('click', () => { st.tab = t.dataset.tab; st.band = ''; draw(); }));
+  draw();
+})();
+</script>
+</body></html>

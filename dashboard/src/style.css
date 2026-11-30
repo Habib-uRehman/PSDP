@@ -287,3 +287,15 @@
 .px-heatgrid .px-hg-c:empty { cursor: default; }
 .px-heatgrid .px-hg-c:not(:empty):hover { transform: scale(1.08); box-shadow: 0 6px 14px -6px rgb(234 106 42 / 0.6); }
 .px-heatgrid .px-hg-t { text-align: center; font-weight: 700; color: #0F172A; }
+/* Overview: PSDP 2026-27 summary (throw-forward, allocation, expenditure) */
+.ov-sumh{margin:6px 0 10px;}
+.ov-sumh h2{margin:0 0 4px;font-size:var(--cds-font-size-heading);}
+.ov-sum .px-kl{display:flex;flex-direction:column;gap:6px;}
+.ov-step{align-self:flex-start;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:rgb(255 255 255 / .16);}
+
+/* Inside app.html: the design shell supplies the sidebar */
+.px-embed .px{grid-template-columns:minmax(0,1fr) !important;border-radius:0;padding-left:var(--cds-pad-lg)}
+.px-embed .px-nav,.px-embed .iq-menu{display:none !important}
+.px-embed .px:has(#dcc:not([hidden])){padding:0}
+.px-embed .px:has(#dcc:not([hidden])) .px-main{padding:0}
+.px-embed .px:has(#dcc:not([hidden])) .dc{margin:0;min-height:100vh}

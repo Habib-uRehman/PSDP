@@ -53,7 +53,7 @@ dash.calc('kpi', {
     const on = flt.filter((r) => r.status === 'Ongoing');
     const cost = pdSum(now, 'cost_2627'), exp = pdSum(now, 'exp_2627'), alloc = pdSum(now, 'alloc_2627');
     return [{
-      unique: flt.length,
+      unique: flt.length, n27: now.length, newsch: now.filter((r) => r.status === 'New in 2026-27').length,
       cost_bn: pdBn(cost), exp_bn: pdBn(exp), remaining_bn: pdBn(cost - exp), alloc_bn: pdBn(alloc),
       completed: flt.filter((r) => r.status === 'Left PSDP: likely completed').length,
       ongoing: on.length,
@@ -364,18 +364,6 @@ dash.calc('profdups', {
   description: 'Possible duplicate or overlapping schemes for the chosen scheme.',
   inputs: ['dups'],
   fn: (dups) => { const id = dash.params().scheme; return dups.filter((d) => d.id_a === id || d.id_b === id).map((d) => ({ key: d.id_a + '|' + d.id_b, other: d.id_a === id ? d.id_b : d.id_a, other_title: d.id_a === id ? d.title_b : d.title_a, class: d.class, confidence: d.confidence })); }
-});
-
-// Search suggestions: best matches for the search box
-dash.calc('qhits', {
-  title: 'Search matches',
-  description: 'Up to eight schemes matching the search text (name, Project ID or district) under the other filters, most distressed first, with the total number of matches.',
-  inputs: ['flt'],
-  fn: (flt) => {
-    if (!(dash.params().q || '').trim()) return [];
-    const top = flt.slice().sort((a, b) => (b.in_2627 - a.in_2627) || ((b.pdi ?? -1) - (a.pdi ?? -1))).slice(0, 8);
-    return top.map((r) => ({ id: r.id, title: r.title, district: r.district, dept: r.dept, risk: r.risk, status: r.status, remaining_m: r.remaining_m, total: flt.length }));
-  }
 });
 
 // Root causes by department: who must act on what
