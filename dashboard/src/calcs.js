@@ -21,6 +21,8 @@ window.pdF = (rows, p) => {
     (!p.dupc || r.dup_class === p.dupc) &&
     (!q || (r.title || '').toLowerCase().includes(q) || (r.id || '').toLowerCase().includes(q) || (r.district || '').toLowerCase().includes(q)));
 };
+// Correction #2: schemes moved to the 2025-26 Annex-IV list (capped for re-assessment) are neither completed nor dropped.
+window.pdCAPPED = 'Capped for reassessment (2025-26 Annex-IV)';
 window.pdSum = (rows, f) => rows.reduce((s, r) => s + (Number(r[f]) || 0), 0);
 window.pdBn = (x) => Math.round(x / 100) / 10;
 
@@ -56,6 +58,7 @@ dash.calc('kpi', {
       unique: flt.length,
       cost_bn: pdBn(cost), exp_bn: pdBn(exp), remaining_bn: pdBn(cost - exp), alloc_bn: pdBn(alloc),
       completed: flt.filter((r) => r.status === 'Left PSDP: likely completed').length,
+      capped: flt.filter((r) => r.status === window.pdCAPPED).length,
       ongoing: on.length,
       problem: on.filter((r) => r.risk === 'Red' || r.risk === 'Orange').length,
       red: on.filter((r) => r.risk === 'Red').length,
@@ -190,10 +193,10 @@ dash.calc('heat', {
   description: 'Count of schemes by first PSDP year and where they stand now.',
   inputs: ['flt'],
   fn: (flt) => {
-    const cat = (r) => r.status === 'Ongoing' ? r.risk : r.status === 'New in 2026-27' ? 'New' : r.status === 'Left PSDP: likely completed' ? 'Likely completed' : 'Left, not funded';
+    const cat = (r) => r.status === 'Ongoing' ? r.risk : r.status === 'New in 2026-27' ? 'New' : r.status === 'Left PSDP: likely completed' ? 'Likely completed' : r.status === window.pdCAPPED ? 'Capped (Annex-IV)' : 'Left, not funded';
     const yrs = Array.from(new Set(flt.map((r) => r.first_fy))).sort();
     return yrs.map((y) => { const g = flt.filter((r) => r.first_fy === y); const o = { first_fy: y };
-      ['Red', 'Orange', 'Yellow', 'Green', 'Likely completed', 'Left, not funded', 'New'].forEach((c) => { o[c] = g.filter((r) => cat(r) === c).length; }); return o; });
+      ['Red', 'Orange', 'Yellow', 'Green', 'Likely completed', 'Left, not funded', 'Capped (Annex-IV)', 'New'].forEach((c) => { o[c] = g.filter((r) => cat(r) === c).length; }); return o; });
   }
 });
 
@@ -277,10 +280,10 @@ dash.calc('pareto', {
 const pdPerf = (flt, key) => {
   return d3.rollups(flt, (v) => {
     const on = v.filter((r) => r.status === 'Ongoing'), now = v.filter((r) => r.in_2627 === 1);
-    const done = v.filter((r) => r.status === 'Left PSDP: likely completed').length, left = v.filter((r) => r.status === 'Left PSDP: not fully funded').length;
+    const done = v.filter((r) => r.status === 'Left PSDP: likely completed').length, left = v.filter((r) => r.status === 'Left PSDP: not fully funded').length, capped = v.filter((r) => r.status === window.pdCAPPED).length;
     const prob = on.filter((r) => r.risk === 'Red' || r.risk === 'Orange').length;
     const sp = on.filter((r) => r.spend_2526 != null && r.alloc_2526);
-    return { schemes: now.length, ongoing: on.length, completed: done, completion_rate: (done + left + on.length) ? Math.round(done / (done + left + on.length) * 100) : null,
+    return { schemes: now.length, ongoing: on.length, completed: done, completion_rate: (done + left + capped + on.length) ? Math.round(done / (done + left + capped + on.length) * 100) : null,
       problematic: prob, problem_pct: on.length ? Math.round(prob / on.length * 100) : null, avg_age: on.length ? Math.round(d3.mean(on, (r) => r.age) * 10) / 10 : null,
       cost_bn: pdBn(pdSum(now, 'cost_latest')), exp_bn: pdBn(pdSum(now, 'exp_latest')), need_bn: pdBn(pdSum(now, 'remaining_m')),
       red_need_bn: pdBn(pdSum(on.filter((r) => r.risk === 'Red'), 'remaining_m')),

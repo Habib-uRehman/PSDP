@@ -304,7 +304,7 @@ function stats(){
  const prog=on.filter(r=>r.prog!=null); const avgp=prog.reduce((a,r)=>a+Math.min(1,r.prog),0)/prog.length;
  return {unique:S.length,now:now.length,cost,exp,alloc,need:cost-exp,years:(cost-exp)/alloc,completed:S.filter(r=>r.status==='Left PSDP: likely completed').length,
   ongoing:on.length,newn:now.length-on.length,red:by('Red'),orange:by('Orange'),yellow:by('Yellow'),green:by('Green'),grey:by('Grey'),stalled:on.filter(r=>r.stall).length,
-  over5:on.filter(r=>r.age>5).length,avgp,dists:dists.size,dup:now.filter(r=>(r.dup||'').startsWith('Potential duplicate')).length,unfunded:S.filter(r=>r.status==='Left PSDP: not fully funded').length};
+  over5:on.filter(r=>r.age>5).length,avgp,dists:dists.size,dup:now.filter(r=>(r.dup||'').startsWith('Potential duplicate')).length,unfunded:S.filter(r=>r.status==='Left PSDP: not fully funded').length,capped:S.filter(r=>r.status==='Capped for reassessment (2025-26 Annex-IV)').length};
 }
 function distStats(){
  const m={}; S.filter(r=>r.in27).forEach(r=>{const d=r.district||'Unspecified'; const o=m[d]||(m[d]={d,n:0,on:0,need:0,alloc:0,ro:0,stall:0}); o.n++; o.alloc+=r.alloc||0;

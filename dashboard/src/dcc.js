@@ -53,6 +53,7 @@ dc.agg = (rows, b) => {
     n: inB.length, all: rows.length, cost, exp, alloc, tf: cost - exp, clear: alloc > 0 ? (cost - exp) / alloc : null, util: al > 0 ? sp / al : null,
     on: on.length, nw: rows.filter((r) => r.status === 'New in 2026-27').length, done: rows.filter((r) => r.status === 'Left PSDP: likely completed').length,
     left: rows.filter((r) => r.status === 'Left PSDP: not fully funded').length,
+    capped: rows.filter((r) => r.status === window.pdCAPPED).length, // correction #2
     red: on.filter((r) => r.risk === 'Red').length, ro: on.filter((r) => r.risk === 'Red' || r.risk === 'Orange').length,
     stall: on.filter((r) => r.no_spend_2526 === 1).length, delayed: on.filter((r) => r.delay_yrs > 0).length,
     esc: on.filter((r) => r.cost_esc_pct != null && r.cost_esc_pct >= 25).length,
