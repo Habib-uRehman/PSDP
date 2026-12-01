@@ -38,10 +38,10 @@ dash.draw('dc-intel', (el) => {
   if (shared) s1.append(dc.el('p', 'dc-muted', shared));
   if (lv !== 'balochistan' && p.dcp === '' && !dc.OUT.has(p.district || '')) { /* filters already scope the figures */ }
   const s2 = sec('Portfolio indicators');
-  const bars = dc.el('div', 'dc-stack'); const tot = a.on + a.nw + a.done + a.left || 1;
-  [['Ongoing', a.on, 'var(--dc-int)'], ['New 2026-27', a.nw, 'var(--dc-gold)'], ['Likely completed', a.done, 'var(--dc-low)'], ['Left, not fully funded', a.left, 'var(--dc-mut)']].forEach(([l, v, c]) => { const s = dc.el('span', ''); s.style.width = (v / tot * 100).toFixed(2) + '%'; s.style.background = c; s.title = `${l}: ${dc.f0(v)}`; bars.append(s); });
+  const bars = dc.el('div', 'dc-stack'); const tot = a.on + a.nw + a.done + a.left + (a.capped || 0) || 1;
+  [['Ongoing', a.on, 'var(--dc-int)'], ['New 2026-27', a.nw, 'var(--dc-gold)'], ['Likely completed', a.done, 'var(--dc-low)'], ['Left, not fully funded', a.left, 'var(--dc-mut)'], ['Capped for reassessment (Annex-IV)', a.capped || 0, 'var(--dc-mut)']].filter(([, v]) => v > 0).forEach(([l, v, c]) => { const s = dc.el('span', ''); s.style.width = (v / tot * 100).toFixed(2) + '%'; s.style.background = c; s.title = `${l}: ${dc.f0(v)}`; bars.append(s); });
   s2.append(bars);
-  kv(s2, [['Ongoing', dc.f0(a.on)], ['New in 2026-27', dc.f0(a.nw)], ['Left the PSDP, likely completed', dc.f0(a.done)], ['Left, not fully funded', dc.f0(a.left)], ['Past normal duration', dc.f0(a.delayed)], ['Average financial progress', a.prog == null ? 'n/a' : Math.round(a.prog * 100) + '%'], ['Physical progress', 'not in the books']]);
+  kv(s2, [['Ongoing', dc.f0(a.on)], ['New in 2026-27', dc.f0(a.nw)], ['Left the PSDP, likely completed', dc.f0(a.done)], ['Left, not fully funded', dc.f0(a.left)], ...(a.capped ? [['Capped for reassessment (Annex-IV)', dc.f0(a.capped)]] : []), ['Past normal duration', dc.f0(a.delayed)], ['Average financial progress', a.prog == null ? 'n/a' : Math.round(a.prog * 100) + '%'], ['Physical progress', 'not in the books']]);
   // comparative performance among districts
   const s3 = sec('Comparative performance');
   const D = dc.dist().filter((o) => o.a.n > 0);

@@ -127,7 +127,8 @@ dash.draw('t-why', (tb) => { px.table(tb, 'why', [{ f: 'cause' }, { f: 'basis' }
 dash.draw('c-heat', (el) => {
   const rows = px.ok('heat'); if (!rows) return px.fail(el, 'heat');
   el.replaceChildren();
-  const cats = ['Red', 'Orange', 'Yellow', 'Green', 'Likely completed', 'Left, not funded', 'New'];
+  // Correction #2: the 'Capped (Annex-IV)' column appears only when the data holds such schemes
+  const cats = ['Red', 'Orange', 'Yellow', 'Green', 'Likely completed', 'Left, not funded', 'Capped (Annex-IV)', 'New'].filter((c) => c !== 'Capped (Annex-IV)' || rows.some((r) => r[c] > 0));
   const W = Math.max(320, el.clientWidth), lw = 64, top = 34, ch = 20, H = top + rows.length * ch + 4, cw = (W - lw) / cats.length;
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Schemes by first PSDP year and current status');
   const max = d3.max(rows, (r) => d3.max(cats, (c) => r[c])) || 1;
@@ -137,9 +138,9 @@ dash.draw('c-heat', (el) => {
   rows.forEach((r, i) => {
     svg.append('text').attr('x', 0).attr('y', top + i * ch + 14).text(r.first_fy);
     cats.forEach((c, j) => { const v = r[c];
-      const base = c === 'Red' ? 'var(--px-red)' : c === 'Orange' ? 'var(--px-orange)' : c === 'Yellow' ? 'var(--px-gold)' : c === 'Likely completed' || c === 'Green' ? 'var(--px-green)' : c === 'New' ? 'var(--px-aqua)' : 'var(--px-blue)';
+      const base = c === 'Red' ? 'var(--px-red)' : c === 'Orange' ? 'var(--px-orange)' : c === 'Yellow' ? 'var(--px-gold)' : c === 'Likely completed' || c === 'Green' ? 'var(--px-green)' : c === 'New' ? 'var(--px-aqua)' : c === 'Capped (Annex-IV)' ? 'var(--px-grey)' : 'var(--px-blue)';
       const go = () => px.drill(['Red', 'Orange', 'Yellow', 'Green'].includes(c) ? { init: r.first_fy, status: 'Ongoing', risk: c, preset: 'all' }
-        : { init: r.first_fy, risk: '', status: c === 'New' ? 'New in 2026-27' : c === 'Likely completed' ? 'Left PSDP: likely completed' : 'Left PSDP: not fully funded', preset: 'all' });
+        : { init: r.first_fy, risk: '', status: c === 'New' ? 'New in 2026-27' : c === 'Likely completed' ? 'Left PSDP: likely completed' : c === 'Capped (Annex-IV)' ? window.pdCAPPED : 'Left PSDP: not fully funded', preset: 'all' });
       svg.append('rect').attr('class', 'px-cell').style('cursor', v ? 'pointer' : null).on('click', () => v && go()).attr('x', lw + j * cw + 1).attr('y', top + i * ch + 1).attr('width', cw - 2).attr('height', ch - 2).attr('rx', 3).style('fill', v ? base : 'transparent').style('fill-opacity', v ? 0.12 + 0.88 * col(v) : 0)
         .style('stroke', 'var(--color-border-line)').on('mousemove', (ev) => tip.show(ev, `First year ${r.first_fy} · ${c}: ${px.f0(v)} schemes${v ? '  ·  click to list them' : ''}`)).on('mouseleave', () => tip.hide());
       if (v) svg.append('text').attr('class', 'px-val').attr('x', lw + j * cw + cw / 2).attr('y', top + i * ch + 14).attr('text-anchor', 'middle').style('pointer-events', 'none').text(px.f0(v)); });
